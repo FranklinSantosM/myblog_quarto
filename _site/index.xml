@@ -9,8 +9,2330 @@
 <link>https://franklinsantos.com/</link>
 <atom:link href="https://franklinsantos.com/index.xml" rel="self" type="application/rss+xml"/>
 <description>Data scientist for plant breeding and agronomy | Bioinformatic</description>
-<generator>quarto-1.8.25</generator>
-<lastBuildDate>Wed, 04 Mar 2026 04:00:00 GMT</lastBuildDate>
+<generator>quarto-1.10.19</generator>
+<lastBuildDate>Mon, 01 Jun 2026 04:00:00 GMT</lastBuildDate>
+<item>
+  <title>Evolución de la productividad y variabilidad del rendimiento de maíz y papa en Bolivia y países vecinos, 1961–2024</title>
+  <dc:creator>Franklin Santos</dc:creator>
+  <link>https://franklinsantos.com/posts/yield_pred/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<style>
+body {
+text-align: justify}
+</style>
+<section id="resumen" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="resumen">Resumen</h2>
+<p><strong>Contexto.</strong> El rendimiento por unidad de superficie permite comparar el desempeño productivo de los sistemas agrícolas, pero su interpretación entre países depende de la calidad y la estabilidad de las series estadísticas. Las diferencias entre tendencias productivas y fluctuaciones de los registros pueden alterar las comparaciones internacionales. <strong>Objetivo.</strong> Comparar la evolución del rendimiento de maíz (<em>Zea mays</em> L.) y papa (<em>Solanum tuberosum</em> L.) en Bolivia y siete países sudamericanos (Argentina, Brasil, Chile, Colombia, Ecuador, Paraguay y Perú) entre 1961 y 2024. <strong>Métodos.</strong> Se utilizaron las estadísticas de producción de cultivos de FAOSTAT. El rendimiento se recalculó como la producción dividida por la superficie cosechada y se contrastó con el valor oficial; los vacíos internos se interpolaron linealmente y los valores atípicos se identificaron mediante el rango intercuartílico (IQR) aplicado a las variaciones interanuales. La tasa de crecimiento anual compuesta (TCAC) para 2000–2024 se estimó sobre medias móviles centradas de cinco años. <strong>Resultados.</strong> El rendimiento de Bolivia aumentó 0,86 % año⁻¹ en maíz y 0,52 % año⁻¹ en papa. En maíz, cinco países registraron tasas superiores, con un máximo de 5,66 % año⁻¹ en Ecuador, mientras que Chile y Argentina combinaron los mayores niveles de rendimiento con tasas de crecimiento inferiores a la boliviana. En papa, Paraguay fue el único país con una TCAC menor (−4,81 % año⁻¹), aunque su serie presentó una volatilidad extrema. <strong>Conclusiones.</strong> El rendimiento boliviano creció en ambos cultivos, pero a un ritmo inferior al de la mayoría de los países de comparación. Por ello, las tasas calculadas a partir de series volátiles deben interpretarse con cautela y someterse a análisis de robustez. El procesamiento se integra en un único documento reproducible.</p>
+<p><strong>Palabras clave</strong>: rendimiento agrícola, brecha de rendimiento, <em>Zea mays</em>, <em>Solanum tuberosum</em>, Bolivia, FAOSTAT, tasa de crecimiento anual compuesta, análisis reproducible.</p>
+</section>
+<section id="abstract" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="abstract">Abstract</h2>
+<p><strong>Background.</strong> Crop yield per unit area provides an aggregate measure of agricultural performance, but cross-country comparisons depend on the quality and stability of national statistical series. Differences between underlying production trends and fluctuations in reported data can affect the interpretation of these comparisons. <strong>Aim.</strong> To compare yield trends for maize (<em>Zea mays</em> L.) and potato (<em>Solanum tuberosum</em> L.) in Bolivia and seven South American countries from 1961 to 2024. <strong>Methods.</strong> FAOSTAT crop production statistics were used. Yield was recalculated as production divided by harvested area and checked against the official value; internal gaps were linearly interpolated, and outliers were identified using the interquartile-range (IQR) criterion applied to year-on-year changes. The 2000–2024 compound annual growth rate (CAGR) was estimated from centred five-year moving averages. <strong>Results.</strong> Bolivian yields increased by 0.86% yr⁻¹ in maize and 0.52% yr⁻¹ in potato. In maize, five comparison countries recorded higher growth rates, reaching 5.66% yr⁻¹ in Ecuador, whereas Chile and Argentina combined the highest yield levels with lower growth rates than Bolivia. In potato, Paraguay was the only country with a lower CAGR (−4.81% yr⁻¹), although its series showed extreme volatility. <strong>Conclusions.</strong> Yield increased in Bolivia for both crops, but more slowly than in most comparison countries. Growth rates derived from volatile series should therefore be interpreted cautiously and subjected to robustness checks. All processing steps are integrated into a single reproducible document.</p>
+<p><strong>Keywords</strong>: crop yield, yield gap, <em>Zea mays</em>, <em>Solanum tuberosum</em>, Bolivia, FAOSTAT, compound annual growth rate, reproducible research.</p>
+<hr>
+</section>
+<section id="introducción" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="introducción"><span class="header-section-number">1</span> Introducción</h2>
+<p>El rendimiento por unidad de superficie constituye una medida integradora de la productividad agrícola y permite examinar el desempeño de los sistemas de cultivo. Su magnitud refleja la interacción entre el genotipo, el ambiente y el manejo agronómico (G × A × M), por lo que se utiliza como un indicador relevante para analizar la seguridad alimentaria y el crecimiento rural en América Latina (Fuglie et al., 2021). La diferencia entre el rendimiento observado y el alcanzable en un ambiente determinado —denominada <em>brecha de rendimiento</em>— ofrece un marco para identificar oportunidades de intensificación sostenible (Lobell et al., 2009; van Ittersum et al., 2013). Sin embargo, las tendencias históricas de los cultivos básicos no siempre permiten cubrir la demanda proyectada y, en algunas regiones, muestran señales de estancamiento (Ray et al., 2013; Grassini et al., 2013). En consecuencia, comparar la evolución del rendimiento es relevante para evaluar el progreso productivo y las brechas que persisten entre países.</p>
+<p>El maíz y la papa representan sistemas productivos contrastantes cuya comparación permite examinar la evolución del rendimiento en distintos contextos agroecológicos. La papa, originaria y domesticada en los Andes, se cultiva en ambientes con amplia diversidad de variedades nativas y exposición variable a heladas, sequías y enfermedades como el tizón tardío (<em>Phytophthora infestans</em>) (Fry et al., 2015; Devaux et al., 2014). El maíz, en cambio, comprende desde sistemas de valle basados en variedades locales y producción en secano hasta sistemas de tierras bajas que utilizan híbridos, fertilización y doble cultivo anual. Por tanto, los promedios nacionales de ambos cultivos reúnen condiciones ambientales y prácticas de manejo heterogéneas, que deben considerarse al interpretar las diferencias entre países.</p>
+<p>La comparación internacional del rendimiento requiere considerar la calidad de las series estadísticas y no solo sus valores registrados. Los datos nacionales pueden diferir en cobertura temporal, procedimientos de estimación y proporción de observaciones oficiales; además, los vacíos y las variaciones interanuales extremas pueden distorsionar las tendencias. Si estas características no se examinan, las diferencias observadas podrían reflejar tanto cambios productivos como problemas de medición. Por ello, este trabajo aborda la siguiente pregunta:</p>
+<blockquote class="blockquote">
+<p><strong>¿Cómo ha cambiado el rendimiento del maíz y de la papa en Bolivia en comparación con siete países sudamericanos entre 1961 y 2024?</strong></p>
+</blockquote>
+<p>El análisis busca establecer si Bolivia ha reducido la distancia productiva respecto de otros países sudamericanos o si la brecha de rendimiento se mantiene. Para ello, se plantean tres objetivos: (i) caracterizar la evolución del rendimiento de ambos cultivos mediante una metodología común; (ii) estimar y comparar la tasa de crecimiento anual compuesta (TCAC) entre 2000 y 2024; y (iii) evaluar la influencia de los valores atípicos y de la calidad de los datos sobre las tasas estimadas. La hipótesis de trabajo sostiene que el rendimiento boliviano creció a una tasa inferior a la media de los siete países de comparación en ambos cultivos. De confirmarse, este patrón sería compatible con la persistencia o ampliación de la brecha respecto de esos países.</p>
+</section>
+<section id="sec-metodos" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="sec-metodos"><span class="header-section-number">2</span> Materiales y métodos</h2>
+<section id="fuente-de-datos-y-selección-de-series" class="level3" data-number="2.1">
+<h3 data-number="2.1" class="anchored" data-anchor-id="fuente-de-datos-y-selección-de-series"><span class="header-section-number">2.1</span> Fuente de datos y selección de series</h3>
+<p>La base de datos de FAOSTAT proporciona una fuente común para comparar la evolución del rendimiento entre países y cultivos. Se utilizaron las <em>Estadísticas de Producción de Cultivos y Ganado</em> (FAO, 2024), descargadas en su versión para las Américas, y se seleccionaron ocho países: Bolivia, Argentina, Brasil, Chile, Colombia, Ecuador, Paraguay y Perú. El análisis incluyó dos cultivos —«Maize (corn)» y «Potatoes», según la nomenclatura de FAOSTAT— y tres variables: superficie cosechada (ha), producción (t) y rendimiento (kg ha⁻¹). Los países de comparación se eligieron por su pertenencia a Sudamérica y por la disponibilidad de las series requeridas, aunque no todos comparten frontera con Bolivia. Esta selección establece una base estadística común para el análisis regional.</p>
+</section>
+<section id="cálculo-y-validación-del-rendimiento" class="level3" data-number="2.2">
+<h3 data-number="2.2" class="anchored" data-anchor-id="cálculo-y-validación-del-rendimiento"><span class="header-section-number">2.2</span> Cálculo y validación del rendimiento</h3>
+<p>El recálculo del rendimiento permite comprobar la coherencia entre las variables de producción y superficie cosechada. Para cada observación, el rendimiento se obtuvo dividiendo la producción por la superficie cosechada y convirtiendo las toneladas a kilogramos (Ecuación&nbsp;1). Luego, el resultado se contrastó con el rendimiento publicado por FAO mediante la diferencia porcentual entre ambos valores. Esta comprobación permitió evaluar la consistencia interna de los registros utilizados.</p>
+<p><span id="eq-rend"><img src="https://latex.codecogs.com/png.latex?%0A%5Ctext%7BRendimiento%7D_%5Ctext%7Bcalc%7D%5C;(%5Ctext%7Bkg%20ha%7D%5E%7B-1%7D)%20=%20%5Cfrac%7B%5Ctext%7BProducci%C3%B3n%20(t)%7D%20%5Ctimes%201%5C,000%7D%7B%5Ctext%7BSuperficie%20cosechada%20(ha)%7D%7D%0A%5Ctag%7B1%7D"></span></p>
+<p>La calidad estadística de las series se examinó mediante la proporción de observaciones identificadas con la bandera oficial (<code>Flag = "A"</code>) en cada país. Este indicador permite distinguir la fracción de registros clasificados como oficiales de aquellos que presentan otra condición de reporte. La proporción se calculó sobre las observaciones seleccionadas para los dos cultivos y las tres variables. Así, la comparación de rendimientos se acompaña de una referencia explícita sobre la condición de los datos de origen.</p>
+</section>
+<section id="tratamiento-de-vacíos" class="level3" data-number="2.3">
+<h3 data-number="2.3" class="anchored" data-anchor-id="tratamiento-de-vacíos"><span class="header-section-number">2.3</span> Tratamiento de vacíos</h3>
+<p>La interpolación lineal se utilizó para completar los vacíos internos sin extender artificialmente los extremos de las series. El procedimiento se aplicó por país y cultivo mediante <code>zoo::na.approx</code> (Zeileis y Grothendieck, 2005), utilizando los valores observados que preceden y siguen a cada dato faltante. No se realizaron extrapolaciones antes del primer registro ni después del último. De este modo, el tratamiento conserva la cobertura temporal observada y limita la imputación a los intervalos internos.</p>
+</section>
+<section id="detección-de-valores-atípicos" class="level3" data-number="2.4">
+<h3 data-number="2.4" class="anchored" data-anchor-id="detección-de-valores-atípicos"><span class="header-section-number">2.4</span> Detección de valores atípicos</h3>
+<p>La detección de valores atípicos se basó en las variaciones interanuales del rendimiento, con el fin de identificar cambios que se apartaran del comportamiento general de cada cultivo. La variación se calculó como el cambio porcentual entre dos años consecutivos (Ecuación&nbsp;2). Para cada cultivo, los límites se establecieron mediante el criterio de Tukey (1977), aplicando 1,5 veces el rango intercuartílico (IQR) a las variaciones de todos los países (Ecuación&nbsp;3). Este criterio permitió localizar fluctuaciones extremas con una regla común dentro de cada cultivo.</p>
+<p><span id="eq-var"><img src="https://latex.codecogs.com/png.latex?%0A%5CDelta_t%20=%20%5Cleft(%5Cfrac%7BY_t%7D%7BY_%7Bt-1%7D%7D%20-%201%5Cright)%20%5Ctimes%20100%0A%5Ctag%7B2%7D"></span></p>
+<p><span id="eq-iqr"><img src="https://latex.codecogs.com/png.latex?%0A%5B%5C,Q_1%20-%201%7B,%7D5%5Ccdot%20%5Ctext%7BIQR%7D,%5C;%20Q_3%20+%201%7B,%7D5%5Ccdot%20%5Ctext%7BIQR%7D%5C,%5D%0A%5Ctag%7B3%7D"></span></p>
+<p>Los valores identificados como atípicos se conservaron en las series para evitar eliminar episodios que pudieran representar cambios reales. En lugar de sustituirlos o excluirlos, se redujo su influencia mediante el suavizado posterior. Esta decisión permite mantener la información original y, al mismo tiempo, moderar el efecto de fluctuaciones puntuales en la estimación de las tendencias.</p>
+</section>
+<section id="suavizado-y-tasa-de-crecimiento" class="level3" data-number="2.5">
+<h3 data-number="2.5" class="anchored" data-anchor-id="suavizado-y-tasa-de-crecimiento"><span class="header-section-number">2.5</span> Suavizado y tasa de crecimiento</h3>
+<p>El suavizado se aplicó para reducir la influencia de las fluctuaciones interanuales sobre la comparación de tendencias. Para ello, cada serie se transformó mediante una media móvil centrada de cinco años, con un mínimo de tres observaciones por ventana. Sobre las series suavizadas se calculó la TCAC para el periodo 2000–2024 (Ecuación&nbsp;4), donde <img src="https://latex.codecogs.com/png.latex?MA_t"> representa la media móvil correspondiente al año <img src="https://latex.codecogs.com/png.latex?t">. Así, la tasa resume el cambio relativo entre los valores suavizados de los años inicial y final.</p>
+<p><span id="eq-tcac"><img src="https://latex.codecogs.com/png.latex?%0A%5Ctext%7BTCAC%7D%20=%20%5Cleft%5B%5Cleft(%5Cfrac%7BMA_%7B2024%7D%7D%7BMA_%7B2000%7D%7D%5Cright)%5E%7B%5Cfrac%7B1%7D%7B24%7D%7D%20-%201%5Cright%5D%20%5Ctimes%20100%0A%5Ctag%7B4%7D"></span></p>
+<p>La estimación presenta una limitación en los extremos de la serie porque la ventana centrada no dispone del mismo número de años en todas las posiciones. En particular, la media móvil de 2024 incluye únicamente las observaciones de 2022 a 2024, en lugar de cinco años completos. Por tanto, el valor final puede ser más sensible a las fluctuaciones recientes que los valores intermedios. Esta condición debe tenerse en cuenta al interpretar la TCAC y se retoma en la sección de limitaciones (Sección&nbsp;4.5).</p>
+</section>
+<section id="sec-codigo" class="level3" data-number="2.6">
+<h3 data-number="2.6" class="anchored" data-anchor-id="sec-codigo"><span class="header-section-number">2.6</span> Reproducibilidad y código</h3>
+<p>La integración del flujo de trabajo en Quarto permite reproducir el procesamiento y actualizar los resultados desde una única fuente de código. El documento utiliza R (R Core Team, 2024), junto con los paquetes <code>tidyverse</code> (Wickham et al., 2019) y <code>zoo</code>, para descargar, organizar y analizar las series de ambos cultivos. El bloque siguiente genera los objetos que alimentan las tablas, figuras y cifras incorporadas en el texto. Como la descarga se realiza directamente desde FAOSTAT en cada ejecución, los resultados numéricos pueden cambiar cuando la FAO revise sus registros.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Código: carga FAOSTAT + procesamiento + análisis (maíz y papa)</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(tidyverse)</span>
+<span id="cb1-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(zoo)</span>
+<span id="cb1-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(knitr)</span>
+<span id="cb1-4"></span>
+<span id="cb1-5"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">options</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">OutDec =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">","</span>)   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># coma decimal en tablas y figuras</span></span>
+<span id="cb1-6">fecha_descarga <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Sys.Date</span>()</span>
+<span id="cb1-7"></span>
+<span id="cb1-8">URL <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_Americas.zip"</span></span>
+<span id="cb1-9"></span>
+<span id="cb1-10">load_faostat <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(url) {</span>
+<span id="cb1-11">  zip_path <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">tempfile</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fileext =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">".zip"</span>)</span>
+<span id="cb1-12">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">download.file</span>(url, zip_path, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mode =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"wb"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">quiet =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span>
+<span id="cb1-13">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">on.exit</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">unlink</span>(zip_path), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">add =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span>
+<span id="cb1-14">  info     <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">unzip</span>(zip_path, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">list =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span>
+<span id="cb1-15">  csvs     <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> info<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>Name[<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">grepl</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">\\</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">.csv$"</span>, info<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>Name) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&amp;</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">grepl</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"NOFLAG"</span>, info<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>Name)]</span>
+<span id="cb1-16">  main_csv <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> csvs[<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">which.max</span>(info<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>Length[<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">match</span>(csvs, info<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>Name)])]</span>
+<span id="cb1-17">  tmp_dir  <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">tempfile</span>(); <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">dir.create</span>(tmp_dir)</span>
+<span id="cb1-18">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">unzip</span>(zip_path, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">files =</span> main_csv, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">exdir =</span> tmp_dir)</span>
+<span id="cb1-19">  raw <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">read_csv</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">file.path</span>(tmp_dir, main_csv),</span>
+<span id="cb1-20">                  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">locale =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">locale</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">encoding =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"latin1"</span>),</span>
+<span id="cb1-21">                  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">show_col_types =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">FALSE</span>)</span>
+<span id="cb1-22">  flag_csv <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> info<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>Name[<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">grepl</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Flag"</span>, info<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>Name)]</span>
+<span id="cb1-23">  flags <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> (<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">length</span>(flag_csv) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>) {</span>
+<span id="cb1-24">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">unzip</span>(zip_path, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">files =</span> flag_csv[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>], <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">exdir =</span> tmp_dir)</span>
+<span id="cb1-25">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">read_csv</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">file.path</span>(tmp_dir, flag_csv[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>]),</span>
+<span id="cb1-26">             <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">locale =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">locale</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">encoding =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"latin1"</span>),</span>
+<span id="cb1-27">             <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">show_col_types =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">FALSE</span>)</span>
+<span id="cb1-28">  } <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">else</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NULL</span></span>
+<span id="cb1-29">  <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> (<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Year"</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">%in%</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">names</span>(raw)) {</span>
+<span id="cb1-30">    df <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> raw</span>
+<span id="cb1-31">  } <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">else</span> {</span>
+<span id="cb1-32">    ycols <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">names</span>(raw)[<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">grepl</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"^Y[0-9]+$"</span>, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">names</span>(raw))]</span>
+<span id="cb1-33">    df <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> raw <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">select</span>(Area, Item, Element, Unit, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">all_of</span>(ycols)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-34">      <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pivot_longer</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">all_of</span>(ycols), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">names_to =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Year"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values_to =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Value"</span>)</span>
+<span id="cb1-35">    fcols <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">paste0</span>(ycols, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"F"</span>)</span>
+<span id="cb1-36">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> (<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">all</span>(fcols <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">%in%</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">names</span>(raw))) {</span>
+<span id="cb1-37">      df<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>Flag <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> raw <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">select</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">all_of</span>(fcols)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-38">        <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pivot_longer</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">everything</span>(), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values_to =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Flag"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pull</span>(Flag)</span>
+<span id="cb1-39">    }</span>
+<span id="cb1-40">    df <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> df <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Year =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">as.integer</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sub</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"^Y"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">""</span>, Year)))</span>
+<span id="cb1-41">  }</span>
+<span id="cb1-42">  <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> (<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Flag"</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">%in%</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">names</span>(df)) df<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>Flag <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NA_character_</span></span>
+<span id="cb1-43">  df <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> df <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">select</span>(Area, Item, Element, Year, Unit, Value, Flag) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-44">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">filter</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is.na</span>(Value))</span>
+<span id="cb1-45">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> df, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">flags =</span> flags)</span>
+<span id="cb1-46">}</span>
+<span id="cb1-47"></span>
+<span id="cb1-48">faostat <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">load_faostat</span>(URL)</span>
+<span id="cb1-49">df      <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> faostat<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>data</span>
+<span id="cb1-50">flags   <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> faostat<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>flags</span>
+<span id="cb1-51"></span>
+<span id="cb1-52">countries <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Bolivia (Plurinational State of)"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Peru"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Ecuador"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Colombia"</span>,</span>
+<span id="cb1-53">               <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Chile"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Argentina"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Brazil"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Paraguay"</span>)</span>
+<span id="cb1-54">crops     <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Maize (corn)"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Potatoes"</span>)</span>
+<span id="cb1-55">elements  <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Area harvested"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Production"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Yield"</span>)</span>
+<span id="cb1-56"></span>
+<span id="cb1-57">sub <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> df <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-58">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">filter</span>(Area <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">%in%</span> countries, Item <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">%in%</span> crops, Element <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">%in%</span> elements) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-59">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Area =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">str_replace</span>(Area, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">" </span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">\\</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">(.*</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">\\</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">)"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">""</span>),</span>
+<span id="cb1-60">         <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Area =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">recode</span>(Area, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Peru =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Perú"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Brazil =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Brasil"</span>))</span>
+<span id="cb1-61"></span>
+<span id="cb1-62">wide <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> sub <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-63">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pivot_wider</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">id_cols =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(Area, Item, Year),</span>
+<span id="cb1-64">              <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">names_from  =</span> Element,</span>
+<span id="cb1-65">              <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values_from =</span> Value,</span>
+<span id="cb1-66">              <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values_fn   =</span> mean) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-67">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Yield_calc =</span> Production <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1000</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">`</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Area harvested</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">`</span>,</span>
+<span id="cb1-68">         <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">diff_pct   =</span> (Yield_calc <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> Yield <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span>)</span>
+<span id="cb1-69"></span>
+<span id="cb1-70">center_roll_mean <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(x, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">k =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">min_obs =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>) {</span>
+<span id="cb1-71">  half <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">floor</span>(k <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>); n <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">length</span>(x)</span>
+<span id="cb1-72">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sapply</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">seq_len</span>(n), <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(i) {</span>
+<span id="cb1-73">    idx  <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">max</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, i <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> half)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">min</span>(n, i <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> half)</span>
+<span id="cb1-74">    vals <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> x[idx]</span>
+<span id="cb1-75">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> (<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is.na</span>(vals)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;=</span> min_obs) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(vals, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">na.rm =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>) <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">else</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NA_real_</span></span>
+<span id="cb1-76">  })</span>
+<span id="cb1-77">}</span>
+<span id="cb1-78"></span>
+<span id="cb1-79">analizar_cultivo <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(crop_name) {</span>
+<span id="cb1-80">  tabla <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> wide <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-81">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">filter</span>(Item <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> crop_name) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-82">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">select</span>(Year, Area, Yield) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-83">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pivot_wider</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">names_from =</span> Area, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values_from =</span> Yield) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-84">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">arrange</span>(Year) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-85">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mutate</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">across</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>Year, <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> (<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is.na</span>(.x)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span>
+<span id="cb1-86">      <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">na.approx</span>(.x, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">na.rm =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">FALSE</span>) <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">else</span> .x))</span>
+<span id="cb1-87">  </span>
+<span id="cb1-88">  change <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> tabla <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mutate</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">across</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>Year, <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> (.x <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">lag</span>(.x) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span>))</span>
+<span id="cb1-89">  vals   <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> change <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">select</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>Year) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">unlist</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">use.names =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">FALSE</span>)</span>
+<span id="cb1-90">  q1 <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">quantile</span>(vals, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.25</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">na.rm =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span>
+<span id="cb1-91">  q3 <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">quantile</span>(vals, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.75</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">na.rm =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span>
+<span id="cb1-92">  low  <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> q1 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (q3 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> q1)</span>
+<span id="cb1-93">  high <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> q3 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (q3 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> q1)</span>
+<span id="cb1-94">  outliers <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> change <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-95">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pivot_longer</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>Year, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">names_to =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Area"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values_to =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"change"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-96">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">filter</span>(change <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&lt;</span> low <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|</span> change <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;</span> high) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-97">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">arrange</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">desc</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">abs</span>(change)))</span>
+<span id="cb1-98">  </span>
+<span id="cb1-99">  ma    <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> tabla <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mutate</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">across</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>Year, center_roll_mean))</span>
+<span id="cb1-100">  start <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2000</span>; end <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">max</span>(ma<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>Year)</span>
+<span id="cb1-101">  cagr  <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sapply</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">setdiff</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">names</span>(ma), <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Year"</span>), <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(p) {</span>
+<span id="cb1-102">    y_end   <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> ma[[p]][ma<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>Year <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> end]</span>
+<span id="cb1-103">    y_start <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> ma[[p]][ma<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>Year <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> start]</span>
+<span id="cb1-104">    ((y_end <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> y_start)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> (end <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> start)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span></span>
+<span id="cb1-105">  })</span>
+<span id="cb1-106">  </span>
+<span id="cb1-107">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">tabla    =</span> tabla,</span>
+<span id="cb1-108">       <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">ma       =</span> ma,</span>
+<span id="cb1-109">       <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">cagr     =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sort</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(cagr, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">decreasing =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>),</span>
+<span id="cb1-110">       <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">outliers =</span> outliers,</span>
+<span id="cb1-111">       <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">low      =</span> low, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">high =</span> high,</span>
+<span id="cb1-112">       <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">start    =</span> start, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">end =</span> end)</span>
+<span id="cb1-113">}</span>
+<span id="cb1-114"></span>
+<span id="cb1-115">resultados <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> purrr<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">map</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">set_names</span>(crops, crops), analizar_cultivo)</span>
+<span id="cb1-116"></span>
+<span id="cb1-117">tabla_calidad <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> sub <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-118">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">group_by</span>(Area) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-119">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">summarise</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Pct_oficial =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(Flag <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"A"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>),</span>
+<span id="cb1-120">            <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Observaciones =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">n</span>(), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">.groups =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"drop"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-121">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">arrange</span>(Pct_oficial)</span>
+<span id="cb1-122"></span>
+<span id="cb1-123"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Validación: rendimiento recalculado vs. rendimiento oficial FAO</span></span>
+<span id="cb1-124">validacion <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> wide <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-125">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">filter</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is.finite</span>(diff_pct)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-126">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">group_by</span>(Item) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-127">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">summarise</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">n          =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">n</span>(),</span>
+<span id="cb1-128">            <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mediana    =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">median</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">abs</span>(diff_pct)),</span>
+<span id="cb1-129">            <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">percentil95 =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">quantile</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">abs</span>(diff_pct), <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.95</span>),</span>
+<span id="cb1-130">            <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">maximo     =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">max</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">abs</span>(diff_pct)), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">.groups =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"drop"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-131">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Item =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factor</span>(Item, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">levels =</span> crops, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">labels =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Maíz"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Papa"</span>)))</span>
+<span id="cb1-132"></span>
+<span id="cb1-133">resumen_cagr <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> purrr<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">map_dfr</span>(crops, <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(c) {</span>
+<span id="cb1-134">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">tibble</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Pais =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">names</span>(resultados[[c]]<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>cagr),</span>
+<span id="cb1-135">         <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">TCAC =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">as.numeric</span>(resultados[[c]]<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>cagr),</span>
+<span id="cb1-136">         <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Cultivo =</span> c)</span>
+<span id="cb1-137">}) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-138">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pivot_wider</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">names_from =</span> Cultivo, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values_from =</span> TCAC) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-139">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">arrange</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">desc</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">`</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Maize (corn)</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">`</span>))</span>
+<span id="cb1-140"></span>
+<span id="cb1-141">resumen_ma <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> purrr<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">map_dfr</span>(crops, <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(c) {</span>
+<span id="cb1-142">  resultados[[c]]<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>ma <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-143">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pivot_longer</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>Year, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">names_to =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Area"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values_to =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Yield"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-144">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Cultivo =</span> c)</span>
+<span id="cb1-145">}) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-146">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Cultivo =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factor</span>(Cultivo, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">levels =</span> crops, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">labels =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Maíz"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Papa"</span>)))</span>
+<span id="cb1-147"></span>
+<span id="cb1-148">resumen_medio <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> purrr<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">map_dfr</span>(crops, <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(c) {</span>
+<span id="cb1-149">  resultados[[c]]<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>ma <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-150">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">filter</span>(Year <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">max</span>(Year) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-151">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">summarise</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">across</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>Year, <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(.x, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">na.rm =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>))) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-152">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pivot_longer</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">everything</span>(), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">names_to =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Area"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values_to =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"rendimiento"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-153">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Cultivo =</span> c)</span>
+<span id="cb1-154">}) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-155">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Cultivo =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factor</span>(Cultivo, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">levels =</span> crops, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">labels =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Maíz"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Papa"</span>)),</span>
+<span id="cb1-156">         <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Area    =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">fct_reorder</span>(Area, rendimiento))</span>
+<span id="cb1-157"></span>
+<span id="cb1-158">resumen_outliers <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> purrr<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">map_dfr</span>(crops, <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(c) {</span>
+<span id="cb1-159">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">head</span>(resultados[[c]]<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>outliers, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-160">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Cultivo =</span> c, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">change =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(change, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-161">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">select</span>(Cultivo, Year, Area, change)</span>
+<span id="cb1-162">}) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-163">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Cultivo =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factor</span>(Cultivo, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">levels =</span> crops, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">labels =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Maíz"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Papa"</span>)))</span>
+<span id="cb1-164"></span>
+<span id="cb1-165"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Rangos IQR por cultivo</span></span>
+<span id="cb1-166">rangos_iqr <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> purrr<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">map_dfr</span>(crops, <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(c) {</span>
+<span id="cb1-167">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">tibble</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Cultivo =</span> c,</span>
+<span id="cb1-168">         <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">`</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Límite inferior (%)</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">`</span> <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(resultados[[c]]<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>low, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>),</span>
+<span id="cb1-169">         <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">`</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Límite superior (%)</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">`</span> <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(resultados[[c]]<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>high, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>))</span>
+<span id="cb1-170">}) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-171">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Cultivo =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factor</span>(Cultivo, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">levels =</span> crops, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">labels =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Maíz"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Papa"</span>)))</span></code></pre></div></div>
+</details>
+</div>
+</section>
+</section>
+<section id="resultados" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="resultados"><span class="header-section-number">3</span> Resultados</h2>
+<section id="calidad-y-validación-de-los-datos" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="calidad-y-validación-de-los-datos"><span class="header-section-number">3.1</span> Calidad y validación de los datos</h3>
+<p>La cobertura de observaciones con bandera oficial fue elevada en varios países, aunque no fue homogénea en toda la muestra (Tabla&nbsp;1). Bolivia, Chile, Brasil, Ecuador y Perú registraron un 100 % de observaciones con bandera A. En contraste, la proporción fue de 83,3 % en Argentina y 85,7 % en Paraguay, lo que indica una mayor presencia de registros sin esa clasificación oficial. Por esta razón, las fluctuaciones de las series de estos dos países, en particular las de Paraguay, requieren una interpretación más cautelosa.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">kable</span>(tabla_calidad,</span>
+<span id="cb2-2">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">col.names =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"País"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Valores oficiales (%)"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"N observaciones"</span>),</span>
+<span id="cb2-3">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">align =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"l"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"r"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"r"</span>))</span></code></pre></div></div>
+</details>
+<div id="tbl-calidad" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-calidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;1: Proporción de valores oficiales (bandera A) y número de observaciones por país en la selección analizada.
+</figcaption>
+<div aria-describedby="tbl-calidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">País</th>
+<th style="text-align: right;">Valores oficiales (%)</th>
+<th style="text-align: right;">N observaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Argentina</td>
+<td style="text-align: right;">83,3</td>
+<td style="text-align: right;">384</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Paraguay</td>
+<td style="text-align: right;">85,7</td>
+<td style="text-align: right;">384</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Colombia</td>
+<td style="text-align: right;">99,5</td>
+<td style="text-align: right;">384</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bolivia</td>
+<td style="text-align: right;">100,0</td>
+<td style="text-align: right;">384</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Brasil</td>
+<td style="text-align: right;">100,0</td>
+<td style="text-align: right;">384</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chile</td>
+<td style="text-align: right;">100,0</td>
+<td style="text-align: right;">384</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ecuador</td>
+<td style="text-align: right;">100,0</td>
+<td style="text-align: right;">384</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Perú</td>
+<td style="text-align: right;">100,0</td>
+<td style="text-align: right;">384</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>La comparación entre el rendimiento recalculado y el valor oficial permite comprobar la consistencia de las magnitudes utilizadas en el análisis. La Tabla&nbsp;2 resume la diferencia absoluta porcentual para ambos cultivos y considera el conjunto de países y años disponibles. La mediana describe la discrepancia típica, mientras que el percentil 95 y el máximo muestran la magnitud de las diferencias más elevadas. En conjunto, estos estadísticos permiten valorar si el recálculo reproduce adecuadamente los valores publicados por FAO.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">kable</span>(validacion,</span>
+<span id="cb3-2">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">col.names =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Cultivo"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"N"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Mediana"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Percentil 95"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Máximo"</span>),</span>
+<span id="cb3-3">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">align =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"l"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"r"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"r"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"r"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"r"</span>),</span>
+<span id="cb3-4">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">digits =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span></code></pre></div></div>
+</details>
+<div id="tbl-validacion" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-validacion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;2: Diferencia absoluta (%) entre el rendimiento recalculado y el rendimiento oficial FAO, por cultivo (todos los países y años).
+</figcaption>
+<div aria-describedby="tbl-validacion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Cultivo</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">Mediana</th>
+<th style="text-align: right;">Percentil 95</th>
+<th style="text-align: right;">Máximo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Maíz</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0,01</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Papa</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0,22</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="evolución-del-rendimiento" class="level3" data-number="3.2">
+<h3 data-number="3.2" class="anchored" data-anchor-id="evolución-del-rendimiento"><span class="header-section-number">3.2</span> Evolución del rendimiento</h3>
+<p>La evolución temporal evidencia diferencias entre países tanto en el nivel de rendimiento como en la estabilidad de las series. La Figura&nbsp;1 muestra que, en maíz, Chile y Argentina mantuvieron los mayores niveles absolutos, mientras que Bolivia se situó entre los valores más bajos; su media suavizada para 2020–2024 fue de 2526 kg ha⁻¹. En papa, las diferencias entre niveles nacionales fueron menos amplias, aunque las trayectorias presentaron una variabilidad temporal mayor. Por tanto, la comparación de ambos cultivos requiere considerar conjuntamente la magnitud del rendimiento y la estabilidad de su evolución.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">colores <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">setNames</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rep</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"gray70"</span>, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">length</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">unique</span>(resumen_ma<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>Area))),</span>
+<span id="cb4-2">                    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">unique</span>(resumen_ma<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>Area))</span>
+<span id="cb4-3">colores[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Bolivia"</span>] <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"orange"</span></span>
+<span id="cb4-4"></span>
+<span id="cb4-5"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(resumen_ma, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> Year, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> Yield, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">color =</span> Area, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">group =</span> Area)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb4-6">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_line</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.7</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb4-7">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_color_manual</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values =</span> colores, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">name =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"País"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb4-8">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">facet_wrap</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> Cultivo, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">scales =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"free_y"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb4-9">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Año"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">expression</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Rendimiento (kg "</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> ha<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">")"</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb4-10">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme_minimal</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">base_size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">11</span>)</span></code></pre></div></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-rendimiento" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rendimiento-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://franklinsantos.com/posts/yield_pred/index_files/figure-html/fig-rendimiento-1.png" class="img-fluid figure-img" width="1056">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rendimiento-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Rendimiento suavizado (media móvil centrada de 5 años) de maíz y papa por país, 1961–2024. Bolivia se muestra en naranja; el resto de países, en gris.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>El rendimiento del último quinquenio ofrece una referencia para comparar los niveles recientes entre países. La Figura&nbsp;2 presenta la media de las series suavizadas para 2020–2024, lo que reduce la influencia de un único año sobre la comparación. Esta síntesis permite observar la posición relativa de Bolivia al final del periodo analizado. Su interpretación complementa las trayectorias temporales mostradas en la figura anterior.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(resumen_medio, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> rendimiento, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> Area, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> Area <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Bolivia"</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb5-2">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_col</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">show.legend =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">FALSE</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb5-3">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_fill_manual</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">`</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">TRUE</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">`</span> <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">=</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"orange"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">`</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">FALSE</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">`</span> <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">=</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"gray70"</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb5-4">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">facet_wrap</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> Cultivo, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">scales =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"free_x"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb5-5">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">expression</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Rendimiento medio 2020–2024 (kg "</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> ha<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">")"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NULL</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb5-6">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme_minimal</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">base_size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">11</span>)</span></code></pre></div></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-comparacion" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-comparacion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://franklinsantos.com/posts/yield_pred/index_files/figure-html/fig-comparacion-1.png" class="img-fluid figure-img" width="1056">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-comparacion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2: Rendimiento medio del último quinquenio (2020–2024) por país y cultivo, calculado sobre la serie suavizada. Bolivia en naranja.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="tasa-de-crecimiento-anual-compuesta-del-rendimiento" class="level3" data-number="3.3">
+<h3 data-number="3.3" class="anchored" data-anchor-id="tasa-de-crecimiento-anual-compuesta-del-rendimiento"><span class="header-section-number">3.3</span> Tasa de crecimiento anual compuesta del rendimiento</h3>
+<p>Las diferencias en el ritmo de crecimiento permiten complementar la comparación de los niveles absolutos de rendimiento. La Tabla&nbsp;3 presenta la TCAC para 2000–2024 en los dos cultivos y los ocho países incluidos en el análisis. Al calcularse sobre medias móviles centradas, esta tasa resume el cambio entre los valores suavizados del inicio y del final del periodo. Los resultados deben interpretarse junto con la magnitud y la volatilidad de cada serie.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">kable</span>(resumen_cagr,</span>
+<span id="cb6-2">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">col.names =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"País"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Maíz (%)"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Papa (%)"</span>),</span>
+<span id="cb6-3">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">align =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"l"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"r"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"r"</span>),</span>
+<span id="cb6-4">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">digits =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span></code></pre></div></div>
+</details>
+<div id="tbl-cagr" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cagr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;3: Tasa de crecimiento anual compuesta (TCAC) del rendimiento, 2000–2024 (% año⁻¹), calculada sobre medias móviles de 5 años.
+</figcaption>
+<div aria-describedby="tbl-cagr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">País</th>
+<th style="text-align: right;">Maíz (%)</th>
+<th style="text-align: right;">Papa (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ecuador</td>
+<td style="text-align: right;">5,66</td>
+<td style="text-align: right;">2,76</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Colombia</td>
+<td style="text-align: right;">3,15</td>
+<td style="text-align: right;">1,73</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Paraguay</td>
+<td style="text-align: right;">2,71</td>
+<td style="text-align: right;">-4,81</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Brasil</td>
+<td style="text-align: right;">2,64</td>
+<td style="text-align: right;">2,76</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Perú</td>
+<td style="text-align: right;">1,66</td>
+<td style="text-align: right;">2,02</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bolivia</td>
+<td style="text-align: right;">0,86</td>
+<td style="text-align: right;">0,52</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Chile</td>
+<td style="text-align: right;">0,59</td>
+<td style="text-align: right;">2,35</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Argentina</td>
+<td style="text-align: right;">0,32</td>
+<td style="text-align: right;">1,15</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>El crecimiento del rendimiento de maíz en Bolivia fue inferior al registrado por la mayoría de los países de comparación. La TCAC boliviana alcanzó 0,86 % año⁻¹, con la posición 6 de 8 en el orden decreciente. Ecuador (5,66 %), Colombia (3,15 %), Paraguay (2,71 %), Brasil (2,64 %) y Perú (1,66 %) presentaron tasas superiores. En cambio, Chile (0,59 %) y Argentina (0,32 %), que registraron los mayores niveles de rendimiento (Figura&nbsp;2), crecieron más lentamente. La tasa boliviana representó 36 % de la media de los siete países de comparación (2,39 % año⁻¹), lo que confirma el menor dinamismo relativo de Bolivia en este cultivo.</p>
+<p>En papa, Bolivia también presentó un crecimiento moderado frente a la mayoría de los países analizados, aunque la dispersión de las tasas exige una lectura más cuidadosa. El rendimiento boliviano aumentó 0,52 % año⁻¹, lo que situó al país en la posición 7 de 8. Ecuador (2,76 %) y Brasil (2,76 %) registraron las tasas más altas, seguidos de Chile (2,35 %), Perú (2,02 %), Colombia (1,73 %) y Argentina (1,15 %). Paraguay presentó una TCAC negativa (-4,81 %), pero la volatilidad de su serie limita la interpretación de ese resultado y se analiza por separado. La tasa de Bolivia equivalió a 46 % de la media de los países de comparación (1,14 % año⁻¹) y a 24 % de esa media al excluir Paraguay (2,13 % año⁻¹). Esta diferencia muestra que el promedio regional es sensible a una sola serie extrema y que la posición relativa de Bolivia debe evaluarse con cautela.</p>
+</section>
+<section id="valores-atípicos" class="level3" data-number="3.4">
+<h3 data-number="3.4" class="anchored" data-anchor-id="valores-atípicos"><span class="header-section-number">3.4</span> Valores atípicos</h3>
+<p>La magnitud y la distribución de los valores atípicos difirieron entre cultivos, lo que revela distintos grados de volatilidad en las series nacionales. La Tabla&nbsp;4 reúne los ocho cambios interanuales más extremos identificados para cada cultivo. Los límites del criterio IQR, presentados en la Tabla&nbsp;5, permiten establecer la amplitud del intervalo de variación utilizado para detectar esos episodios. Esta comparación ayuda a distinguir las fluctuaciones excepcionales de cada cultivo.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">kable</span>(resumen_outliers,</span>
+<span id="cb7-2">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">col.names =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Cultivo"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Año"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"País"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Cambio (%)"</span>),</span>
+<span id="cb7-3">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">align =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"l"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"r"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"l"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"r"</span>))</span></code></pre></div></div>
+</details>
+<div id="tbl-atipicos" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-atipicos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4: Los ocho valores atípicos más extremos por cultivo (variación interanual del rendimiento, %).
+</figcaption>
+<div aria-describedby="tbl-atipicos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Cultivo</th>
+<th style="text-align: right;">Año</th>
+<th style="text-align: left;">País</th>
+<th style="text-align: right;">Cambio (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Maíz</td>
+<td style="text-align: right;">2002</td>
+<td style="text-align: left;">Ecuador</td>
+<td style="text-align: right;">87,4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Maíz</td>
+<td style="text-align: right;">2012</td>
+<td style="text-align: left;">Ecuador</td>
+<td style="text-align: right;">63,9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Maíz</td>
+<td style="text-align: right;">2010</td>
+<td style="text-align: left;">Paraguay</td>
+<td style="text-align: right;">63,1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Maíz</td>
+<td style="text-align: right;">1977</td>
+<td style="text-align: left;">Argentina</td>
+<td style="text-align: right;">54,8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Maíz</td>
+<td style="text-align: right;">1981</td>
+<td style="text-align: left;">Argentina</td>
+<td style="text-align: right;">47,9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Maíz</td>
+<td style="text-align: right;">2001</td>
+<td style="text-align: left;">Ecuador</td>
+<td style="text-align: right;">-47,7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Maíz</td>
+<td style="text-align: right;">1973</td>
+<td style="text-align: left;">Argentina</td>
+<td style="text-align: right;">46,1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Maíz</td>
+<td style="text-align: right;">1965</td>
+<td style="text-align: left;">Ecuador</td>
+<td style="text-align: right;">45,0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Papa</td>
+<td style="text-align: right;">2010</td>
+<td style="text-align: left;">Paraguay</td>
+<td style="text-align: right;">159,7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Papa</td>
+<td style="text-align: right;">2022</td>
+<td style="text-align: left;">Paraguay</td>
+<td style="text-align: right;">-88,6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Papa</td>
+<td style="text-align: right;">2014</td>
+<td style="text-align: left;">Ecuador</td>
+<td style="text-align: right;">73,4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Papa</td>
+<td style="text-align: right;">2001</td>
+<td style="text-align: left;">Ecuador</td>
+<td style="text-align: right;">72,6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Papa</td>
+<td style="text-align: right;">1980</td>
+<td style="text-align: left;">Paraguay</td>
+<td style="text-align: right;">-64,5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Papa</td>
+<td style="text-align: right;">1970</td>
+<td style="text-align: left;">Paraguay</td>
+<td style="text-align: right;">-61,0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Papa</td>
+<td style="text-align: right;">1984</td>
+<td style="text-align: left;">Bolivia</td>
+<td style="text-align: right;">58,4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Papa</td>
+<td style="text-align: right;">2003</td>
+<td style="text-align: left;">Ecuador</td>
+<td style="text-align: right;">53,6</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">kable</span>(rangos_iqr,</span>
+<span id="cb8-2">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">col.names =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Cultivo"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Límite inferior (%)"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Límite superior (%)"</span>),</span>
+<span id="cb8-3">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">align =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"l"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"r"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"r"</span>))</span></code></pre></div></div>
+</details>
+<div id="tbl-rangos-iqr" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rangos-iqr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;5: Límites del criterio IQR para la variación interanual del rendimiento (%), por cultivo.
+</figcaption>
+<div aria-describedby="tbl-rangos-iqr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Cultivo</th>
+<th style="text-align: right;">Límite inferior (%)</th>
+<th style="text-align: right;">Límite superior (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Maíz</td>
+<td style="text-align: right;">-22,9</td>
+<td style="text-align: right;">28,9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Papa</td>
+<td style="text-align: right;">-15,6</td>
+<td style="text-align: right;">19,1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>La serie de maíz presentó un intervalo de variación interanual más acotado que el observado en papa. Los límites del IQR se situaron entre -22,9 % y 28,9 %. Los valores atípicos se concentraron en Ecuador, con cuatro registros; Argentina, con tres; y Paraguay, con uno. Los cambios identificados oscilaron entre 45 % y 87 %, lo que muestra que incluso en este cultivo se produjeron episodios de variación considerable, aunque concentrados en pocos países.</p>
+<p>La papa mostró una volatilidad interanual considerablemente mayor que el maíz, como indica la amplitud del intervalo IQR (Tabla&nbsp;5). Paraguay registró un aumento de 159,7 % en 2010 y una caída de 88,6 % en 2022, y concentró cuatro de los ocho valores atípicos más extremos. Ecuador presentó otros tres episodios, mientras que Bolivia registró uno en 1984 (+58,4 %). La caída paraguaya de 2022 forma parte de la ventana utilizada para calcular el valor suavizado de 2024 (2022–2024), por lo que influye directamente en la TCAC de ese país. Este efecto es relevante para interpretar la tasa negativa de Paraguay y se examina con mayor detalle en Sección&nbsp;4.3.</p>
+</section>
+<section id="síntesis" class="level3" data-number="3.5">
+<h3 data-number="3.5" class="anchored" data-anchor-id="síntesis"><span class="header-section-number">3.5</span> Síntesis</h3>
+<p>El análisis conjunto muestra un crecimiento positivo del rendimiento boliviano, pero también una desventaja relativa frente a la mayoría de los países de comparación. En maíz, cinco de los siete países registraron tasas superiores a la de Bolivia; en papa, fueron seis. La TCAC boliviana equivalió a 36 % de la media de comparación en maíz y a 24 % en papa cuando se excluye Paraguay, lo que revela un dinamismo relativo reducido en ambos cultivos. Además, la variabilidad regional fue mayor en papa: sus tasas oscilaron entre -4,81 % en Paraguay y 2,76 % en Ecuador y Brasil, mientras que en maíz todas fueron positivas. En conjunto, estos resultados indican que las comparaciones de crecimiento deben considerar tanto las diferencias productivas como la calidad y volatilidad de las series.</p>
+</section>
+</section>
+<section id="discusión" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="discusión"><span class="header-section-number">4</span> Discusión</h2>
+<section id="principales-hallazgos" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="principales-hallazgos"><span class="header-section-number">4.1</span> Principales hallazgos</h3>
+<p>El principal hallazgo es que Bolivia mantiene un crecimiento positivo del rendimiento, pero no alcanza el ritmo observado en la mayoría de los países de comparación. Las TCAC de ambos cultivos muestran aumentos, por lo que los resultados no indican un colapso productivo. Sin embargo, Bolivia combina ese crecimiento más lento con niveles absolutos de rendimiento bajos, especialmente en maíz (Figura&nbsp;2). La coincidencia del patrón en dos cultivos con características productivas distintas sugiere que la brecha no puede interpretarse como un problema exclusivo de un solo rubro. En consecuencia, los resultados son compatibles con la persistencia de una desventaja productiva relativa, aunque no permiten determinar sus causas.</p>
+</section>
+<section id="posibles-explicaciones-agronómicas" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="posibles-explicaciones-agronómicas"><span class="header-section-number">4.2</span> Posibles explicaciones agronómicas</h3>
+<p>Las diferencias de crecimiento observadas pueden responder a factores estructurales, ambientales, tecnológicos y estadísticos, pero el diseño descriptivo no permite establecer relaciones causales. Las explicaciones que siguen deben entenderse como hipótesis interpretativas y no como mecanismos demostrados por este análisis. Cada una requiere contrastarse con información desagregada sobre ambientes, prácticas de manejo, insumos y características de las series. Esta distinción delimita el alcance de la discusión.</p>
+<p><strong>La heterogeneidad de los sistemas de producción puede contribuir a explicar los promedios nacionales de rendimiento.</strong> En Bolivia, el promedio agrega sistemas de agricultura familiar de valles y altiplano, frecuentemente asociados al secano, al minifundio y a una mecanización limitada, junto con sistemas empresariales de tierras bajas (Colque, 2020). En papa, cultivo predominantemente familiar y de altura, esta composición podría tener un peso importante en el valor nacional. Por tanto, la desagregación por región y tipo de productor sería necesaria para evaluar esta hipótesis.</p>
+<p><strong>Las restricciones ambientales y sanitarias podrían limitar el potencial productivo de ambos cultivos.</strong> En los ambientes andinos, la papa está expuesta a heladas, sequía y granizo, además de enfermedades como el tizón tardío y problemas asociados con la degeneración viral de la semilla (Fry et al., 2015; Devaux et al., 2014). En los valles, la producción de maíz basada en secano y variedades locales podría presentar limitaciones frente a sistemas que disponen de riego y utilizan híbridos. Estas posibilidades requieren datos locales de clima, sanidad y manejo para establecer su contribución efectiva.</p>
+<p><strong>La velocidad de difusión de tecnologías e innovaciones genéticas puede influir en las tendencias de rendimiento.</strong> Las tasas observadas en Bolivia —0,52 % año⁻¹ en papa y 0,86 % año⁻¹ en maíz— son compatibles con un proceso gradual de adopción de semilla mejorada o certificada, fertilización, riego y asistencia técnica. El mayor crecimiento registrado en países como Ecuador y Brasil podría ser consistente con procesos de intensificación más rápidos, aunque el presente análisis no mide directamente esas diferencias. Para evaluar esta hipótesis se requieren series comparables sobre variedades, uso de insumos y acceso a tecnologías.</p>
+<p><strong>El nivel de rendimiento de partida puede modificar la tasa de crecimiento relativa de cada país.</strong> En Chile y Argentina, las TCAC más bajas en maíz coinciden con niveles absolutos elevados, un patrón que podría ser consistente con una aproximación a la meseta de rendimiento y con menores ganancias porcentuales a medida que aumenta la productividad (Grassini et al., 2013). Bolivia, por el contrario, parte de niveles más bajos y, en principio, dispone de un margen mayor para mejorar. Sin embargo, esta interpretación debe comprobarse con estimaciones del rendimiento alcanzable para cada ambiente.</p>
+<p><strong>Las diferencias en los sistemas de registro pueden afectar la comparabilidad de las tendencias nacionales.</strong> Una parte del crecimiento observado podría reflejar mejoras en la cobertura o en los procedimientos estadísticos, además de cambios reales de productividad. La menor proporción de observaciones con bandera oficial en Argentina y Paraguay (Tabla&nbsp;1) evidencia que la condición de los registros no es homogénea entre países. Por ello, la interpretación de sus tasas debe considerar también la calidad de la información de origen.</p>
+</section>
+<section id="sec-volatilidad" class="level3" data-number="4.3">
+<h3 data-number="4.3" class="anchored" data-anchor-id="sec-volatilidad"><span class="header-section-number">4.3</span> Volatilidad y robustez de la TCAC</h3>
+<p>La TCAC de la papa en Paraguay muestra cómo un valor extremo puede condicionar una tasa calculada entre dos puntos. La tasa negativa (-4,81 %) coincide con dos variaciones interanuales excepcionales: un aumento de 159,7 % en 2010 y una caída de 88,6 % en 2022. Esta última observación forma parte de la ventana utilizada para calcular el valor final de la media móvil, por lo que afecta directamente la estimación. Con la información disponible no es posible determinar si el descenso refleja una pérdida real de productividad o una fluctuación asociada con una serie volátil, una menor proporción de registros oficiales o una superficie cosechada reducida, en la que cambios absolutos pequeños pueden generar variaciones porcentuales grandes. En consecuencia, la TCAC paraguaya no debería utilizarse para situar a ese país por debajo de Bolivia sin examinar la superficie cosechada y repetir el cálculo con y sin valores atípicos. Este caso confirma la necesidad de evaluar la robustez de las tasas antes de establecer clasificaciones entre países.</p>
+</section>
+<section id="implicaciones" class="level3" data-number="4.4">
+<h3 data-number="4.4" class="anchored" data-anchor-id="implicaciones"><span class="header-section-number">4.4</span> Implicaciones</h3>
+<p>Los resultados orientan la atención hacia el aumento del rendimiento por hectárea como una vía relevante para fortalecer la producción agrícola boliviana. Esta orientación resulta especialmente pertinente en ambientes donde la expansión de la superficie puede enfrentar restricciones, aunque el presente análisis no compara directamente el potencial de crecimiento del área y del rendimiento. Entre las áreas de intervención que merecen evaluación se encuentran la disponibilidad de material genético adaptado, la sanidad de la semilla, el manejo del agua y la fertilización, y el acceso a asistencia técnica. Las trayectorias de Ecuador y Brasil muestran que es posible registrar incrementos sostenidos en la región, pero este estudio no identifica las prácticas responsables de esos cambios. Por ello, las estrategias para Bolivia deberían evaluarse con información específica de cada cultivo y ambiente, sin asumir que una única intervención explica las diferencias observadas.</p>
+</section>
+<section id="sec-limitaciones" class="level3" data-number="4.5">
+<h3 data-number="4.5" class="anchored" data-anchor-id="sec-limitaciones"><span class="header-section-number">4.5</span> Limitaciones</h3>
+<p>La escala nacional limita la capacidad del análisis para representar la diversidad productiva de Bolivia. Los promedios utilizados no distinguen entre departamentos ni entre zonas agroecológicas del altiplano, los valles y los llanos. Además, el ítem «Maize (corn)» de FAOSTAT no separa maíz duro, amiláceo o choclo, ni diferencia sistemas de producción; en papa, el rendimiento corresponde al peso fresco de los tubérculos. Por tanto, las diferencias entre países pueden reflejar, en parte, composiciones distintas de cultivos y sistemas dentro de cada agregado nacional.</p>
+<p>El rendimiento por hectárea tampoco resume todas las dimensiones del desempeño agrícola. El indicador no representa directamente la sostenibilidad, la calidad nutricional, la estabilidad interanual ni la distribución del ingreso. En consecuencia, las tendencias descritas deben interpretarse como cambios en productividad física y no como una evaluación integral de los sistemas agrícolas.</p>
+<p>La TCAC presenta sensibilidad a la selección de los años inicial y final. En este estudio, la estimación depende de 2000 y 2024, y el valor final se obtiene de una ventana truncada que incluye únicamente 2022–2024. Además, los valores atípicos se conservaron y el suavizado solo atenúa su influencia; la variación porcentual también es asimétrica, de modo que aumentos y caídas de magnitud similar no son equivalentes. Para fortalecer la evaluación de tendencias, futuros análisis deberían incorporar pendientes de regresiones log-lineales, intervalos de confianza, análisis de sensibilidad al año inicial y alternativas basadas en diferencias logarítmicas.</p>
+<p>La cobertura temporal y el carácter descriptivo de los datos también condicionan el alcance de las conclusiones. Los registros de 2024 pueden ser preliminares y estar sujetos a revisión por FAO. Asimismo, el estudio no contrasta estadísticamente las diferencias entre TCAC ni identifica los factores que las generan. Por ello, las conclusiones se limitan a describir patrones comparativos y no permiten atribuir causalidad.</p>
+</section>
+</section>
+<section id="conclusiones" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="conclusiones"><span class="header-section-number">5</span> Conclusiones</h2>
+<p>El rendimiento de los dos cultivos aumentó en Bolivia durante el periodo 2000–2024, aunque su crecimiento fue inferior al de la mayoría de los países de comparación. La TCAC alcanzó 0,86 % año⁻¹ en maíz y 0,52 % año⁻¹ en papa. En maíz, solo Chile y Argentina registraron tasas inferiores, pese a presentar los mayores niveles absolutos de rendimiento; Ecuador, Colombia y Paraguay crecieron entre tres y siete veces más rápido. En papa, Paraguay fue el único país con una tasa menor, pero su resultado estuvo condicionado por una volatilidad extrema. En conjunto, los datos son compatibles con la persistencia de una brecha de rendimiento de Bolivia frente a buena parte de los países analizados.</p>
+<p>La principal implicación es que las tasas de crecimiento deben interpretarse junto con la calidad y la volatilidad de las series utilizadas. El aumento positivo del rendimiento boliviano descarta una lectura de colapso productivo, pero su menor ritmo relativo es compatible con una brecha persistente frente a varios países de referencia. El caso de Paraguay demuestra que los valores extremos pueden modificar sustancialmente una TCAC y alterar el ordenamiento entre países. Por ello, las comparaciones futuras deberían combinar el suavizado con análisis de sensibilidad, desagregación por zonas agroecológicas e información sobre variedades y uso de insumos. También será necesario contrastar estadísticamente las diferencias de tendencia para determinar si los patrones descriptivos se mantienen.</p>
+</section>
+<section id="disponibilidad-de-datos-y-código" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="disponibilidad-de-datos-y-código">Disponibilidad de datos y código</h2>
+<p>La disponibilidad pública de los datos y del código permite reproducir el análisis y actualizar sus resultados. Los registros utilizados provienen de FAOSTAT (<a href="https://www.fao.org/faostat/" class="uri">https://www.fao.org/faostat/</a>), cuya base se publica bajo licencia CC BY-NC-SA 3.0 IGO. La descarga de datos se realizó el 02/12/2026.</p>
+</section>
+<section id="agradecimientos" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="agradecimientos">Agradecimientos</h2>
+<p>El desarrollo de este análisis fue posible gracias a la disponibilidad de las estadísticas públicas de FAOSTAT. Se agradece a la FAO por mantener y difundir esta base de datos, así como al equipo del curso <em>Análisis de Datos y Deep Learning con Datos Agrícolas</em> de <em>K-Lab</em> por la estructura metodológica que orientó el trabajo.</p>
+</section>
+<section id="referencias" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="referencias">Referencias</h2>
+<p>Colque, G. (2020). <em>Estructura agraria y tenencia de la tierra en Bolivia</em>. TIERRA.</p>
+<p>Devaux, A., Kromann, P., &amp; Ortiz, O. (2014). Potatoes for sustainable global food security. <em>Potato Research, 57</em>, 185–199.</p>
+<p>FAO. (2024). <em>FAOSTAT: Crops and livestock products</em>. https://www.fao.org/faostat/</p>
+<p>Fry, W. E., Birch, P. R. J., Judelson, H. S., et al.&nbsp;(2015). Five reasons to consider <em>Phytophthora infestans</em> a reemerging pathogen. <em>Phytopathology, 105</em>, 966–981.</p>
+<p>Fuglie, K., Gautam, M., Goyal, A., &amp; Maloney, W. F. (2021). <em>Harvesting prosperity: Technology and productivity growth in agriculture</em>. World Bank. https://doi.org/10.1596/978-1-4648-1537-0</p>
+<p>Grassini, P., Eskridge, K. M., &amp; Cassman, K. G. (2013). Distinguishing between yield advances and yield plateaus in historical crop production trends. <em>Nature Communications, 4</em>, 2918.</p>
+<p>Lobell, D. B., Cassman, K. G., &amp; Field, C. B. (2009). Crop yield gaps: Their importance, magnitudes, and causes. <em>Annual Review of Environment and Resources, 34</em>, 179–204.</p>
+<p>R Core Team. (2024). <em>R: A language and environment for statistical computing</em>. https://www.R-project.org/</p>
+<p>Ray, D. K., Mueller, N. D., West, P. C., &amp; Foley, J. A. (2013). Yield trends are insufficient to double global crop production by 2050. <em>PLoS ONE, 8</em>(6), e66428.</p>
+<p>Tukey, J. W. (1977). <em>Exploratory data analysis</em>. Addison-Wesley.</p>
+<p>van Ittersum, M. K., Cassman, K. G., Grassini, P., et al.&nbsp;(2013). Yield gap analysis with local to global relevance—A review. <em>Field Crops Research, 143</em>, 4–17.</p>
+<p>Wickham, H., Averick, M., Bryan, J., et al.&nbsp;(2019). Welcome to the tidyverse. <em>Journal of Open Source Software, 4</em>(43), 1686. https://doi.org/10.21105/joss.01686</p>
+<p>Zeileis, A., &amp; Grothendieck, G. (2005). zoo: S3 infrastructure for regular and irregular time series. <em>Journal of Statistical Software, 14</em>(6), 1–27. https://doi.org/10.18637/jss.v014.i06</p>
+</section>
+<section id="información-de-sesión" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="información-de-sesión">Información de sesión</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sessionInfo</span>()</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>R version 4.6.2 (2026-10-29)
+Platform: x86_64-apple-darwin20
+Running under: macOS Sequoia 15.8.3
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.6-x86_64/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.6-x86_64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+
+time zone: America/La_Paz
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+ [1] knitr_1.52      zoo_1.9-1       lubridate_1.9.5 forcats_1.0.1  
+ [5] stringr_1.6.0   dplyr_1.2.1     purrr_1.2.2     readr_2.2.0    
+ [9] tidyr_1.3.2     tibble_3.3.1    ggplot2_4.0.4   tidyverse_2.0.0
+
+loaded via a namespace (and not attached):
+ [1] bit_4.6.0          gtable_0.3.6       jsonlite_2.0.0     crayon_1.5.3      
+ [5] compiler_4.6.2     tidyselect_1.2.1   parallel_4.6.2     scales_1.4.0      
+ [9] yaml_2.3.12        fastmap_1.2.0      lattice_0.23-1     R6_2.6.1          
+[13] labeling_0.4.3     generics_0.1.4     htmlwidgets_1.6.4  pillar_1.11.1     
+[17] RColorBrewer_1.1-3 tzdb_0.5.0         rlang_1.3.0        stringi_1.8.9     
+[21] xfun_0.62          S7_1.0.0           bit64_4.8.6        otel_0.3.0        
+[25] timechange_0.4.0   cli_3.6.6          withr_3.0.3        magrittr_2.0.5    
+[29] digest_0.6.39      grid_4.6.2         vroom_1.7.1        rstudioapi_0.19.0 
+[33] hms_1.1.4          lifecycle_1.0.5    vctrs_0.7.3        evaluate_1.0.5    
+[37] glue_1.8.1         farver_2.1.2       rmarkdown_2.32     tools_4.6.2       
+[41] pkgconfig_2.0.3    htmltools_0.5.9   </code></pre>
+</div>
+</div>
+<hr>
+<p><strong>Cómo citar</strong>: Santos, F. (2026). <em>Evolución de la productividad y variabilidad del rendimiento de maíz y papa en Bolivia y países vecinos, 1961–2024</em>. DOI:10.5281/zenodo.24753807</p>
+
+
+<!-- -->
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Cómo citar</h2><div><div class="quarto-appendix-secondary-label">BibTeX</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{santos2026,
+  author = {Santos, Franklin},
+  title = {Evolución de la productividad y variabilidad del rendimiento
+    de maíz y papa en Bolivia y países vecinos, 1961–2024},
+  date = {2026-06-01},
+  url = {https://franklinsantos.com/posts/yield_pred/},
+  doi = {10.5281/zenodo.24753807},
+  langid = {es}
+}
+</code></pre><div class="quarto-appendix-secondary-label">Por favor, cita este trabajo como:</div><div id="ref-santos2026" class="csl-entry quarto-appendix-citeas">
+Santos, Franklin. 2026. <span>“Evolución de la productividad y
+variabilidad del rendimiento de maíz y papa en Bolivia y países vecinos,
+1961–2024.”</span> June 1. <a href="https://doi.org/10.5281/zenodo.24753807">https://doi.org/10.5281/zenodo.24753807</a>.
+</div></div></section></div> ]]></description>
+  <category>agricultura</category>
+  <category>Bolivia</category>
+  <category>FAOSTAT</category>
+  <category>maíz</category>
+  <category>papa</category>
+  <category>R</category>
+  <category>análisis-reproducible</category>
+  <guid>https://franklinsantos.com/posts/yield_pred/</guid>
+  <pubDate>Mon, 01 Jun 2026 04:00:00 GMT</pubDate>
+</item>
 <item>
   <title>Heredabilidad: El puente entre el fenotipo y el éxito en el fitomejoramiento</title>
   <dc:creator>Franklin Santos</dc:creator>
@@ -120,7 +2442,7 @@ text-align: justify}
 </section>
 <section id="guía-técnica-en-r" class="level2">
 <h2 class="anchored" data-anchor-id="guía-técnica-en-r">Guía Técnica en R</h2>
-<p><strong>statgenSTA</strong> es un paquete de R que proporciona funciones para el análisis fenotípico de ensayos agrícolas de campo utilizando modelos mixtos con y sin componentes espaciales <span class="citation" data-cites="stat">(van Rossum 2025)</span>.</p>
+<p><strong>statgenSTA</strong> es un paquete de R que proporciona funciones para el análisis fenotípico de ensayos agrícolas de campo utilizando modelos mixtos con y sin componentes espaciales <span class="citation" data-cites="stat">(<span class="nocase">van Rossum</span> 2025)</span>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
 background-color: null;
@@ -392,15 +2714,15 @@ HMV5422 13.56305  0.68282 13.02194 0.5785</code></pre>
 
 </section>
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0">
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent">
 <div id="ref-covarrubias2019" class="csl-entry">
 Covarrubias-Pazaran, Giovanny E. 2019. <em>Heritability: Meaning and Computation</em>. Edited by Valentin Wimmer, Emily Ziemke, Johannes Martini, and Sam Storr. CGIAR Excellence in Breeding Platform (EiB). <a href="https://excellenceinbreeding.org/toolbox/tools/heritability">https://excellenceinbreeding.org/toolbox/tools/heritability</a>.
 </div>
 <div id="ref-psselibrary2026" class="csl-entry">
-Plant &amp; Soil Sciences eLibrary. 2026. <span>“The Concept of Heritability.”</span> Lesson: Corn Breeding: Introduction to Concepts in Quantitative Genetics. <a href="https://passel2.unl.edu/view/lesson/862d22b0709b/6">https://passel2.unl.edu/view/lesson/862d22b0709b/6</a>.
+Plant &amp; Soil Sciences eLibrary. 2026. <em>The Concept of Heritability</em>. Lesson: Corn Breeding: Introduction to Concepts in Quantitative Genetics. <a href="https://passel2.unl.edu/view/lesson/862d22b0709b/6">https://passel2.unl.edu/view/lesson/862d22b0709b/6</a>.
 </div>
 <div id="ref-stat" class="csl-entry">
-van Rossum, Bart-Jan. 2025. <em>statgenSTA: Single Trial Analysis (STA) of Field Trials</em>. <a href="https://biometris.github.io/statgenSTA/index.html">https://biometris.github.io/statgenSTA/index.html</a>.
+<span class="nocase">van Rossum, Bart-Jan</span>. 2025. <em>statgenSTA: Single Trial Analysis (STA) of Field Trials</em>. <a href="https://biometris.github.io/statgenSTA/index.html">https://biometris.github.io/statgenSTA/index.html</a>.
 </div>
 </div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{santos2026,
   author = {Santos, Franklin},
@@ -412,7 +2734,7 @@ van Rossum, Bart-Jan. 2025. <em>statgenSTA: Single Trial Analysis (STA) of Field
 }
 </code></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-santos2026" class="csl-entry quarto-appendix-citeas">
 Santos, Franklin. 2026. <span>“Heredabilidad: El Puente Entre El
-Fenotipo y El Éxito En El Fitomejoramiento.”</span> March 4, 2026. <a href="https://franklinsantos.com/posts/heritability/">https://franklinsantos.com/posts/heritability/</a>.
+Fenotipo y El Éxito En El Fitomejoramiento.”</span> March 4. <a href="https://franklinsantos.com/posts/heritability/">https://franklinsantos.com/posts/heritability/</a>.
 </div></div></section></div> ]]></description>
   <category>R</category>
   <category>Heritability</category>
@@ -719,7 +3041,7 @@ font-style: inherit;">get_anova_table</span>(res.aov)</span></code></pre></div><
 }
 </code></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-santos2025" class="csl-entry quarto-appendix-citeas">
 Santos, Franklin. 2025. <span>“ANOVA - Medidas Repetidas.”</span>
-January 6, 2025. <a href="https://franklinsantos.com/posts/anova_repeated/">https://franklinsantos.com/posts/anova_repeated/</a>.
+January 6. <a href="https://franklinsantos.com/posts/anova_repeated/">https://franklinsantos.com/posts/anova_repeated/</a>.
 </div></div></section></div> ]]></description>
   <category>R</category>
   <category>ANOVA</category>
@@ -1519,7 +3841,7 @@ font-style: inherit;">abs</span>(estimate))</span></code></pre></div></div>
 }
 </code></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-santos2024" class="csl-entry quarto-appendix-citeas">
 Santos, Franklin. 2024. <span>“Análisis Predictivo Usando
-Tidymodels.”</span> September 29, 2024. <a href="https://franklinsantos.com/posts/ml_punpkin_weith_prediction/">https://franklinsantos.com/posts/ml_punpkin_weith_prediction/</a>.
+Tidymodels.”</span> September 29. <a href="https://franklinsantos.com/posts/ml_punpkin_weith_prediction/">https://franklinsantos.com/posts/ml_punpkin_weith_prediction/</a>.
 </div></div></section></div> ]]></description>
   <category>AI</category>
   <category>Machine Learning</category>
@@ -2210,7 +4532,7 @@ font-style: inherit;">plot</span>(model4)</span></code></pre></div></div>
 }
 </code></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-santos2024" class="csl-entry quarto-appendix-citeas">
 Santos, Franklin. 2024. <span>“Back-Transformations with Emmeans() in
-R.”</span> August 6, 2024. <a href="https://franklinsantos.com/posts/back-transformation/">https://franklinsantos.com/posts/back-transformation/</a>.
+R.”</span> August 6. <a href="https://franklinsantos.com/posts/back-transformation/">https://franklinsantos.com/posts/back-transformation/</a>.
 </div></div></section></div> ]]></description>
   <category>R</category>
   <category>Normalidad</category>
@@ -3206,7 +5528,7 @@ font-style: inherit;">"none"</span></span>
 }
 </code></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-santos2024" class="csl-entry quarto-appendix-citeas">
 Santos, Franklin. 2024. <span>“Potato Diversity Analysis:A Step-by-Step
-Guide.”</span> July 28, 2024. <a href="https://franklinsantos.com/posts/conglomerados/">https://franklinsantos.com/posts/conglomerados/</a>.
+Guide.”</span> July 28. <a href="https://franklinsantos.com/posts/conglomerados/">https://franklinsantos.com/posts/conglomerados/</a>.
 </div></div></section></div> ]]></description>
   <category>Diversity</category>
   <category>multivariate</category>
@@ -4262,7 +6584,7 @@ font-style: inherit;">"plot"</span>)</span></code></pre></div></div>
 }
 </code></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-santos2024" class="csl-entry quarto-appendix-citeas">
 Santos, Franklin. 2024. <span>“Diseño Completamente Al Azar.”</span>
-June 12, 2024. <a href="https://franklinsantos.com/posts/dca/">https://franklinsantos.com/posts/dca/</a>.
+June 12. <a href="https://franklinsantos.com/posts/dca/">https://franklinsantos.com/posts/dca/</a>.
 </div></div></section></div> ]]></description>
   <category>RCD</category>
   <category>Experimental Design</category>
@@ -4496,7 +6818,7 @@ font-style: inherit;">plot</span>(rcd)</span></code></pre></div></div>
 }
 </code></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-santos2024" class="csl-entry quarto-appendix-citeas">
 Santos, Franklin. 2024. <span>“Enhancing Plant Breeding Precision with
-Row-Column Design.”</span> May 26, 2024. <a href="https://franklinsantos.com/posts/row_column_design/">https://franklinsantos.com/posts/row_column_design/</a>.
+Row-Column Design.”</span> May 26. <a href="https://franklinsantos.com/posts/row_column_design/">https://franklinsantos.com/posts/row_column_design/</a>.
 </div></div></section></div> ]]></description>
   <category>Row-Column</category>
   <category>Experimental Design</category>
@@ -4580,7 +6902,7 @@ text-align: justify}
 }
 </code></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-santos2024" class="csl-entry quarto-appendix-citeas">
 Santos, Franklin. 2024. <span>“Un Viaje de Sueños: Camino a La
-Universidad Austral de Chile.”</span> April 4, 2024. <a href="https://franklinsantos.com/posts/chile/">https://franklinsantos.com/posts/chile/</a>.
+Universidad Austral de Chile.”</span> April 4. <a href="https://franklinsantos.com/posts/chile/">https://franklinsantos.com/posts/chile/</a>.
 </div></div></section></div> ]]></description>
   <category>Scholarship</category>
   <category>Master Science</category>
@@ -4642,7 +6964,7 @@ text-align: justify}
 </code></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-santos2024" class="csl-entry quarto-appendix-citeas">
 Santos, Franklin. 2024. <span>“Exploring the Frontier: Artificial
 Intelligence in Molecular Plant Breeding Data Science.”</span> January
-25, 2024. <a href="https://franklinsantos.com/posts/PB_AI/">https://franklinsantos.com/posts/PB_AI/</a>.
+25. <a href="https://franklinsantos.com/posts/PB_AI/">https://franklinsantos.com/posts/PB_AI/</a>.
 </div></div></section></div> ]]></description>
   <category>AI</category>
   <category>Plant Breeding</category>
@@ -4725,7 +7047,7 @@ text-align: justify}
 }
 </code></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-santos2023" class="csl-entry quarto-appendix-citeas">
 Santos, Franklin. 2023. <span>“Explorando El Mundo de La Estadística:
-Frecuentista Vs. Bayesiana.”</span> December 25, 2023. <a href="https://franklinsantos.com/posts/introbayes/">https://franklinsantos.com/posts/introbayes/</a>.
+Frecuentista Vs. Bayesiana.”</span> December 25. <a href="https://franklinsantos.com/posts/introbayes/">https://franklinsantos.com/posts/introbayes/</a>.
 </div></div></section></div> ]]></description>
   <category>Bayesian</category>
   <category>Statistic</category>
@@ -5515,7 +7837,7 @@ font-style: inherit;">"point"</span>)</span></code></pre></div></div>
 }
 </code></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-santos2023" class="csl-entry quarto-appendix-citeas">
 Santos, Franklin. 2023. <span>“FAMD - Factor Analysis of Mixed Data in
-R.”</span> November 29, 2023. <a href="https://franklinsantos.com/posts/MDA/">https://franklinsantos.com/posts/MDA/</a>.
+R.”</span> November 29. <a href="https://franklinsantos.com/posts/MDA/">https://franklinsantos.com/posts/MDA/</a>.
 </div></div></section></div> ]]></description>
   <category>FAMD</category>
   <category>FactoMineR</category>
@@ -5981,8 +8303,8 @@ T2 1.6775      b</code></pre>
 }
 </code></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-santos2023" class="csl-entry quarto-appendix-citeas">
 Santos, Franklin. 2023. <span>“Unveiling the Power of Completely
-Randomized Design (CRD) in Crop Science Experiments.”</span> October 24,
-2023. <a href="https://franklinsantos.com/posts/crd/">https://franklinsantos.com/posts/crd/</a>.
+Randomized Design (CRD) in Crop Science Experiments.”</span> October 24.
+<a href="https://franklinsantos.com/posts/crd/">https://franklinsantos.com/posts/crd/</a>.
 </div></div></section></div> ]]></description>
   <category>crd</category>
   <category>agroR package</category>
@@ -6213,7 +8535,7 @@ font-style: inherit;">7</span>)</span></code></pre></div></div>
 }
 </code></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-santos2023" class="csl-entry quarto-appendix-citeas">
 Santos, Franklin. 2023. <span>“The Corrr Package in R: A Powerful Tool
-for Exploring Correlations.”</span> September 20, 2023. <a href="https://franklinsantos.com/posts/corrr/">https://franklinsantos.com/posts/corrr/</a>.
+for Exploring Correlations.”</span> September 20. <a href="https://franklinsantos.com/posts/corrr/">https://franklinsantos.com/posts/corrr/</a>.
 </div></div></section></div> ]]></description>
   <category>correlation</category>
   <category>corrr package</category>
@@ -6294,7 +8616,7 @@ text-align: justify}
 }
 </code></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-santos2023" class="csl-entry quarto-appendix-citeas">
 Santos, Franklin. 2023. <span>“La Inteligencia Artificial Revoluciona La
-Agricultura.”</span> August 30, 2023. <a href="https://franklinsantos.com/posts/agri_AI/">https://franklinsantos.com/posts/agri_AI/</a>.
+Agricultura.”</span> August 30. <a href="https://franklinsantos.com/posts/agri_AI/">https://franklinsantos.com/posts/agri_AI/</a>.
 </div></div></section></div> ]]></description>
   <category>AI</category>
   <category>agriculture</category>
@@ -6575,7 +8897,7 @@ font-style: inherit;">element_blank</span>()</span>
 }
 </code></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-santos2023" class="csl-entry quarto-appendix-citeas">
 Santos, Franklin. 2023. <span>“Dumbbell Plot: Visualizar Cambio En
-Ggplot2.”</span> July 20, 2023. <a href="https://franklinsantos.com/posts/change_plot/">https://franklinsantos.com/posts/change_plot/</a>.
+Ggplot2.”</span> July 20. <a href="https://franklinsantos.com/posts/change_plot/">https://franklinsantos.com/posts/change_plot/</a>.
 </div></div></section></div> ]]></description>
   <category>data science</category>
   <category>ggalt</category>
@@ -7617,7 +9939,7 @@ font-style: inherit;">"a"</span>)</span></code></pre></div></div>
 }
 </code></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-santos2023" class="csl-entry quarto-appendix-citeas">
 Santos, Franklin. 2023. <span>“Analisis de Datos Climaticos.”</span>
-June 25, 2023. <a href="https://franklinsantos.com/posts/weather_mizque/">https://franklinsantos.com/posts/weather_mizque/</a>.
+June 25. <a href="https://franklinsantos.com/posts/weather_mizque/">https://franklinsantos.com/posts/weather_mizque/</a>.
 </div></div></section></div> ]]></description>
   <category>data science</category>
   <category>weather analysis</category>
@@ -8158,7 +10480,7 @@ font-style: inherit;">0</span>))</span></code></pre></div></div>
 }
 </code></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-santos2023" class="csl-entry quarto-appendix-citeas">
 Santos, Franklin. 2023. <span>“Ggplot2: Facet_wrap, Facet_grid.”</span>
-May 15, 2023. <a href="https://franklinsantos.com/posts/facet_ggplot2/">https://franklinsantos.com/posts/facet_ggplot2/</a>.
+May 15. <a href="https://franklinsantos.com/posts/facet_ggplot2/">https://franklinsantos.com/posts/facet_ggplot2/</a>.
 </div></div></section></div> ]]></description>
   <category>ggplot2</category>
   <category>facet_wrap</category>
@@ -8228,7 +10550,7 @@ text-align: justify}
 }
 </code></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-santos2023" class="csl-entry quarto-appendix-citeas">
 Santos, Franklin. 2023. <span>“JULIA: Lenguaje de Programación Del
-Futuro.”</span> April 25, 2023. <a href="https://franklinsantos.com/posts/julia/">https://franklinsantos.com/posts/julia/</a>.
+Futuro.”</span> April 25. <a href="https://franklinsantos.com/posts/julia/">https://franklinsantos.com/posts/julia/</a>.
 </div></div></section></div> ]]></description>
   <category>julia</category>
   <category>Artificial Intelligence</category>
@@ -8288,7 +10610,7 @@ text-align: justify}
 }
 </code></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-santos2023" class="csl-entry quarto-appendix-citeas">
 Santos, Franklin. 2023. <span>“Inteligencia Artificial En La
-Agricultura.”</span> March 15, 2023. <a href="https://franklinsantos.com/posts/AI/">https://franklinsantos.com/posts/AI/</a>.
+Agricultura.”</span> March 15. <a href="https://franklinsantos.com/posts/AI/">https://franklinsantos.com/posts/AI/</a>.
 </div></div></section></div> ]]></description>
   <category>AI</category>
   <category>Artificial Intelligence</category>
@@ -8296,186 +10618,6 @@ Agricultura.”</span> March 15, 2023. <a href="https://franklinsantos.com/posts
   <guid>https://franklinsantos.com/posts/AI/</guid>
   <pubDate>Wed, 15 Mar 2023 04:00:00 GMT</pubDate>
   <media:content url="https://franklinsantos.com/posts/AI/ai.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-  <title>Mapas de Bolivia</title>
-  <dc:creator>Franklin Santos</dc:creator>
-  <link>https://franklinsantos.com/posts/maps/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<style>
-body {
-text-align: justify}
-</style>
-<section id="mapas" class="level1">
-<h1>Mapas</h1>
-<section id="introduccion" class="level2">
-<h2 class="anchored" data-anchor-id="introduccion">Introduccion</h2>
-<p>El paquete <code>rnaturalearth</code> es una herramienta excelente para mantener y facilitar la interacción con los datos cartográficos de <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Para producir mapas con <code>ggplot2</code>, se necesitan los siguientes paquetes.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(tidyverse)</span></code></pre></div></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>── Attaching packages ─────────────────────────────────────── tidyverse 1.3.2 ──
-✔ ggplot2 3.4.0      ✔ purrr   1.0.0 
-✔ tibble  3.1.8      ✔ dplyr   1.0.10
-✔ tidyr   1.2.1      ✔ stringr 1.5.0 
-✔ readr   2.1.3      ✔ forcats 0.5.2 
-── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
-✖ dplyr::filter() masks stats::filter()
-✖ dplyr::lag()    masks stats::lag()</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(rnaturalearth)</span></code></pre></div></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># America del sur</span></span>
-<span id="cb4-2">sam <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ne_countries</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">continent =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"south america"</span>,</span>
-<span id="cb4-3">                   <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">returnclass =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"sf"</span>,</span>
-<span id="cb4-4">                   <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">scale =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">50</span>)</span>
-<span id="cb4-5">p1 <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ggplot</span>() <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb4-6">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_sf</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data =</span> sam, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">fill =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"white"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb4-7">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">theme_light</span>() <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb4-8">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">xlim</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">90</span>, <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">35</span>))</span>
-<span id="cb4-9"></span>
-<span id="cb4-10"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Imagen de Bolivia y destacar La Paz</span></span>
-<span id="cb4-11"></span>
-<span id="cb4-12">bolivia <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ne_states</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">country =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"bolivia"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">returnclass =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"sf"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">%&gt;%</span></span>
-<span id="cb4-13">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">scat =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ifelse</span>(postal <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">==</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"LP"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"La Paz"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Otros"</span>))</span>
-<span id="cb4-14"></span>
-<span id="cb4-15">p2 <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">=</span> </span>
-<span id="cb4-16">  p1 <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb4-17">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_sf</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data =</span> bolivia, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">fill =</span> scat))</span>
-<span id="cb4-18">p2</span></code></pre></div></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://franklinsantos.com/posts/maps/index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
-</figure>
-</div>
-</div>
-</div>
-
-
-</section>
-</section>
-
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{santos2023,
-  author = {Santos, Franklin},
-  title = {Mapas de {Bolivia}},
-  date = {2023-02-01},
-  url = {https://franklinsantos.com/posts/maps/},
-  langid = {en}
-}
-</code></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-santos2023" class="csl-entry quarto-appendix-citeas">
-Santos, Franklin. 2023. <span>“Mapas de Bolivia.”</span> February 1,
-2023. <a href="https://franklinsantos.com/posts/maps/">https://franklinsantos.com/posts/maps/</a>.
-</div></div></section></div> ]]></description>
-  <category>maps</category>
-  <category>Bolivia</category>
-  <category>bioinformatic</category>
-  <guid>https://franklinsantos.com/posts/maps/</guid>
-  <pubDate>Wed, 01 Feb 2023 04:00:00 GMT</pubDate>
-  <media:content url="https://franklinsantos.com/posts/maps/map.png" medium="image" type="image/png" height="112" width="144"/>
 </item>
 </channel>
 </rss>

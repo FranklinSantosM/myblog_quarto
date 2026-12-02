@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Posts – Franklin Santos</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -35,19 +41,18 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a05ca14c6ba0ac7d3fac67c3d562502a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-81fe5dcfeb64615fe1e55f802320c342.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-a05ca14c6ba0ac7d3fac67c3d562502a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4c7a1067cea6962c74e581f456903756.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e5c1a4e5cb8a150ea5a3824803bbddb8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-4c7a1067cea6962c74e581f456903756.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -85,10 +90,10 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-date','listing-title','listing-author','listing-image','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-date','listing-title','listing-author','listing-subtitle','listing-image','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       page: 25,
     pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
-      searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description"],
+      searchColumns: ["listing-date","listing-title","listing-author","listing-subtitle","listing-image","listing-description"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -107,7 +112,7 @@ ul.task-list li input[type="checkbox"] {
   </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -313,8 +318,6 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Franklin Santos</span>
     </a>
@@ -419,6 +422,9 @@ window.Quarto = {
 <h3 class="no-anchor listing-title">
 <a href="./posts/anova_repeated/index.html" class="no-external">ANOVA - Medidas repetidas</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/anova_repeated/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/anova_repeated/index.html" class="no-external">
 <p>El ANOVA de medidas repetidas se utiliza cuando realizas múltiples observaciones sobre la <strong>misma unidad experimental</strong> (la misma planta, la misma parcela, el mismo fruto).</p>
 </a></div>
@@ -444,6 +450,9 @@ Franklin Santos
 <h3 class="no-anchor listing-title">
 <a href="./posts/weather_mizque/index.html" class="no-external">Analisis de datos climaticos</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/weather_mizque/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/weather_mizque/index.html" class="no-external">
 <p>Mostramos unas figuras relacionadas a datos climaticos, las cuales pueden ser utilizados para presentar en manuscritos.</p>
 </a></div>
@@ -469,6 +478,9 @@ Franklin Santos
 <h3 class="no-anchor listing-title">
 <a href="./posts/componentes_principales/index.html" class="no-external">Análisis de Componentes Principales</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/componentes_principales/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/componentes_principales/index.html" class="no-external">
 <p>El análisis de componentes principales nos permite resumir y visualizar la información de un conjunto de datos que contiene observaciones descritos por múltiples variables cuantitativas inter-correlacionadas.</p>
 </a></div>
@@ -494,6 +506,9 @@ Franklin Santos
 <h3 class="no-anchor listing-title">
 <a href="./posts/anova/index.html" class="no-external">Análisis de Varianza y Prueba de Promedios en R</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/anova/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/anova/index.html" class="no-external">
 <p>La figura de prueba de promedios de TukeyHSD es una buena opción, ya que incluye p-valor del ANVA y de la comparación de medias entre tratamientos.</p>
 </a></div>
@@ -519,6 +534,9 @@ Franklin Santos
 <h3 class="no-anchor listing-title">
 <a href="./posts/Analisis_correspondencia/index.html" class="no-external">Análisis de correspondencia con R</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/Analisis_correspondencia/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/Analisis_correspondencia/index.html" class="no-external">
 <p>Análisis para variables categóricas utilizando la metodología de tablas cruzadas con la prueba de chi-cuadrado. Este análisis es una recopilación del libro Multivariate Analysis II: Practical Guide To Principal Component Methods in R.</p>
 </a></div>
@@ -544,6 +562,9 @@ Franklin Santos
 <h3 class="no-anchor listing-title">
 <a href="./posts/agridata/index.html" class="no-external">Análisis de datos experimentales agrícolas</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/agridata/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/agridata/index.html" class="no-external">
 <p>Uso de datos agrícolas y metodologias básicas para un tesista o investigador despues de haber culminado la etapa de campo.</p>
 </a></div>
@@ -569,6 +590,9 @@ Franklin Santos
 <h3 class="no-anchor listing-title">
 <a href="./posts/ml_punpkin_weith_prediction/index.html" class="no-external">Análisis predictivo usando tidymodels</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/ml_punpkin_weith_prediction/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/ml_punpkin_weith_prediction/index.html" class="no-external">
 <p>Cómo utilizar tidymodels para construir y evaluar modelos predictivos que estimen el peso de calabazas gigantes.</p>
 </a></div>
@@ -594,6 +618,9 @@ Franklin Santos
 <h3 class="no-anchor listing-title">
 <a href="./posts/back-transformation/index.html" class="no-external">Back-transformations with emmeans() in R</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/back-transformation/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/back-transformation/index.html" class="no-external">
 <p>Transformaciones inversas: Regresando a la escala original en el análisis de datos.</p>
 </a></div>
@@ -619,6 +646,9 @@ Franklin Santos
 <h3 class="no-anchor listing-title">
 <a href="./posts/dca/index.html" class="no-external">Diseño Completamente al Azar</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/dca/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/dca/index.html" class="no-external">
 <p>El diseño más sencillo desde el punto de vista de la asignación de unidades experimentales a los tratamientos.</p>
 </a></div>
@@ -644,6 +674,9 @@ Franklin Santos
 <h3 class="no-anchor listing-title">
 <a href="./posts/change_plot/index.html" class="no-external">Dumbbell plot: visualizar cambio en ggplot2</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/change_plot/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/change_plot/index.html" class="no-external">
 <p>Una manera de comparar los cambios en una figura.</p>
 </a></div>
@@ -669,6 +702,9 @@ Franklin Santos
 <h3 class="no-anchor listing-title">
 <a href="./posts/row_column_design/index.html" class="no-external">Enhancing Plant Breeding Precision with Row-Column Design</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/row_column_design/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/row_column_design/index.html" class="no-external">
 <p>Row-column design involves arranging experimental units into a grid of rows and columns.</p>
 </a></div>
@@ -694,6 +730,9 @@ Franklin Santos
 <h3 class="no-anchor listing-title">
 <a href="./posts/introbayes/index.html" class="no-external">Explorando el Mundo de la Estadística: Frecuentista vs.&nbsp;Bayesiana</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/introbayes/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/introbayes/index.html" class="no-external">
 <p>La estadística es el arte y la ciencia de extraer conocimiento a partir de datos, y dos enfoques principales han moldeado el campo a lo largo del tiempo: el frecuentista y el bayesiano.</p>
 </a></div>
@@ -719,6 +758,9 @@ Franklin Santos
 <h3 class="no-anchor listing-title">
 <a href="./posts/PB_AI/index.html" class="no-external">Exploring the Frontier: Artificial Intelligence in Molecular Plant Breeding Data Science</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/PB_AI/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/PB_AI/index.html" class="no-external">
 <p>AI in molecular plant breeding data science is not just a technological advancement; it’s a paradigm shift.</p>
 </a></div>
@@ -744,6 +786,9 @@ Franklin Santos
 <h3 class="no-anchor listing-title">
 <a href="./posts/MDA/index.html" class="no-external">FAMD - Factor Analysis of Mixed Data in R</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/MDA/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/MDA/index.html" class="no-external">
 <p>Factor Analysis of Mixed Data (FAMD) is a powerful statistical technique used to analyze datasets that contain both numerical and categorical variables.</p>
 </a></div>
@@ -769,6 +814,9 @@ Franklin Santos
 <h3 class="no-anchor listing-title">
 <a href="./about.html" class="no-external">Franklin Santos</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./about.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./about.html" class="no-external">
 <strong>Franklin Santos</strong> is a Plant Sciences scholar at the <strong>Austral University of Chile</strong>, specializing in the intersection of <strong>quantitative genetics</strong> and <strong>crop physiology</strong>.
 </a></div>
@@ -778,7 +826,35 @@ Franklin Santos
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="15" data-categories="QUklMkNBcnRpZmljaWFsJTIwSW50ZWxsaWdlbmNlJTJDQWdyaWN1bHR1cmU=" data-listing-date-sort="1678852800000" data-listing-file-modified-sort="1680448333018" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="388">
+<div class="quarto-post image-right" data-index="15" data-categories="UiUyQ0hlcml0YWJpbGl0eSUyQ01FVA==" data-listing-date-sort="1772596800000" data-listing-file-modified-sort="1772723218442" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1499">
+<div class="thumbnail"><a href="./posts/heritability/index.html" class="no-external">
+
+<img loading="lazy" src="./posts/heritability/plot_here.png" class="thumbnail-image">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/heritability/index.html" class="no-external">Heredabilidad: El puente entre el fenotipo y el éxito en el fitomejoramiento</a>
+</h3>
+<div class="listing-subtitle">
+<a href="./posts/heritability/index.html" class="no-external"></a>
+</div>
+<div class="delink listing-description"><a href="./posts/heritability/index.html" class="no-external">
+<p>Cómo separar la ‘señal’ genética del ‘ruido’ ambiental para maximizar la ganancia genética.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="./posts/heritability/index.html" class="no-external">
+<div class="listing-date">
+Mar 4, 2026
+</div>
+<div class="listing-author">
+Franklin Santos
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="16" data-categories="QUklMkNBcnRpZmljaWFsJTIwSW50ZWxsaWdlbmNlJTJDQWdyaWN1bHR1cmU=" data-listing-date-sort="1678852800000" data-listing-file-modified-sort="1680448333018" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="388">
 <div class="thumbnail"><a href="./posts/AI/index.html" class="no-external">
 
 <img loading="lazy" src="./posts/AI/ai.webp" class="thumbnail-image">
@@ -788,6 +864,9 @@ Franklin Santos
 <h3 class="no-anchor listing-title">
 <a href="./posts/AI/index.html" class="no-external">Inteligencia artificial en la agricultura</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/AI/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/AI/index.html" class="no-external">
 <p>La inteligencia artificial (IA) es una tecnología emergente que ha revolucionado muchas industrias, incluyendo la industria agrícola. Con la aplicación de la IA en la agronomía, se pueden obtener beneficios significativos, como una producción más eficiente y sostenible. En este artículo, se explorará cómo la IA está cambiando la forma en que se aborda la producción agrícola.</p>
 </a></div>
@@ -803,7 +882,7 @@ Franklin Santos
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="16" data-categories="anVsaWElMkNBcnRpZmljaWFsJTIwSW50ZWxsaWdlbmNlJTJDRGF0YSUyMFNjaWVuY2U=" data-listing-date-sort="1682395200000" data-listing-file-modified-sort="1682872460554" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="568">
+<div class="quarto-post image-right" data-index="17" data-categories="anVsaWElMkNBcnRpZmljaWFsJTIwSW50ZWxsaWdlbmNlJTJDRGF0YSUyMFNjaWVuY2U=" data-listing-date-sort="1682395200000" data-listing-file-modified-sort="1682872460554" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="568">
 <div class="thumbnail"><a href="./posts/julia/index.html" class="no-external">
 
 <img loading="lazy" src="./posts/julia/julia.png" class="thumbnail-image">
@@ -813,6 +892,9 @@ Franklin Santos
 <h3 class="no-anchor listing-title">
 <a href="./posts/julia/index.html" class="no-external">JULIA: Lenguaje de programación del futuro</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/julia/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/julia/index.html" class="no-external">
 <p>Julia es un lenguaje de programación de alto nivel, diseñado específicamente para el cómputo científico y la estadística.</p>
 </a></div>
@@ -828,7 +910,7 @@ Franklin Santos
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="17" data-categories="QUklMkNhZ3JpY3VsdHVyZSUyQ2FydGlmaWNpYWwlMjBpbnRlbGxpZ2VuY2U=" data-listing-date-sort="1693368000000" data-listing-file-modified-sort="1697911246109" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="550">
+<div class="quarto-post image-right" data-index="18" data-categories="QUklMkNhZ3JpY3VsdHVyZSUyQ2FydGlmaWNpYWwlMjBpbnRlbGxpZ2VuY2U=" data-listing-date-sort="1693368000000" data-listing-file-modified-sort="1697911246109" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="550">
 <div class="thumbnail"><a href="./posts/agri_AI/index.html" class="no-external">
 
 <img loading="lazy" src="./posts/agri_AI/AI.webp" class="thumbnail-image">
@@ -838,6 +920,9 @@ Franklin Santos
 <h3 class="no-anchor listing-title">
 <a href="./posts/agri_AI/index.html" class="no-external">La inteligencia artificial revoluciona la agricultura</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/agri_AI/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/agri_AI/index.html" class="no-external">
 <p>La agricultura es un sector que se enfrenta a una serie de desafíos, como el cambio climático, la escasez de recursos y la creciente demanda de alimentos. La inteligencia artificial (IA) ofrece una serie de soluciones prometedoras para estos desafíos.</p>
 </a></div>
@@ -853,7 +938,7 @@ Franklin Santos
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="18" data-categories="bWFwcyUyQ0JvbGl2aWElMkNiaW9pbmZvcm1hdGlj" data-listing-date-sort="1675224000000" data-listing-file-modified-sort="1673208353261" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="138">
+<div class="quarto-post image-right" data-index="19" data-categories="bWFwcyUyQ0JvbGl2aWElMkNiaW9pbmZvcm1hdGlj" data-listing-date-sort="1675224000000" data-listing-file-modified-sort="1673208353261" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="138">
 <div class="thumbnail"><a href="./posts/maps/index.html" class="no-external">
 
 <img loading="lazy" src="./posts/maps/map.png" class="thumbnail-image">
@@ -863,6 +948,9 @@ Franklin Santos
 <h3 class="no-anchor listing-title">
 <a href="./posts/maps/index.html" class="no-external">Mapas de Bolivia</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/maps/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/maps/index.html" class="no-external">
 <p>Vamos a generar mapas de Bolivia.</p>
 </a></div>
@@ -878,7 +966,7 @@ Franklin Santos
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="19" data-categories="RGF0YSUyMFNjaWVuY2UlMkNUaWR5JTIwRGF0YSUyQ1RpZHl2ZXJzZQ==" data-listing-date-sort="1604116800000" data-listing-file-modified-sort="1672706082357" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="856">
+<div class="quarto-post image-right" data-index="20" data-categories="RGF0YSUyMFNjaWVuY2UlMkNUaWR5JTIwRGF0YSUyQ1RpZHl2ZXJzZQ==" data-listing-date-sort="1604116800000" data-listing-file-modified-sort="1672706082357" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="856">
 <div class="thumbnail"><a href="./posts/tidyexam/index.html" class="no-external">
 
 <img loading="lazy" src="./posts/tidyexam/featured.png" class="thumbnail-image">
@@ -888,6 +976,9 @@ Franklin Santos
 <h3 class="no-anchor listing-title">
 <a href="./posts/tidyexam/index.html" class="no-external">Ordenar datos con el paquete Tidyverse</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/tidyexam/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/tidyexam/index.html" class="no-external">
 <p>Es un ejemplo de caso extraido del libro R4DS.</p>
 </a></div>
@@ -903,7 +994,7 @@ Franklin Santos
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="20" data-categories="RGl2ZXJzaXR5JTJDbXVsdGl2YXJpYXRlJTJDUGxhbnQlMjBCcmVlZGluZw==" data-listing-date-sort="1722139200000" data-listing-file-modified-sort="1724017572579" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1691">
+<div class="quarto-post image-right" data-index="21" data-categories="RGl2ZXJzaXR5JTJDbXVsdGl2YXJpYXRlJTJDUGxhbnQlMjBCcmVlZGluZw==" data-listing-date-sort="1722139200000" data-listing-file-modified-sort="1724017572579" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1691">
 <div class="thumbnail"><a href="./posts/conglomerados/index.html" class="no-external">
 
 <img loading="lazy" src="./posts/conglomerados/fs.png" class="thumbnail-image">
@@ -913,6 +1004,9 @@ Franklin Santos
 <h3 class="no-anchor listing-title">
 <a href="./posts/conglomerados/index.html" class="no-external">Potato Diversity Analysis:A Step-by-Step Guide</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/conglomerados/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/conglomerados/index.html" class="no-external">
 <p>Comprehensive approach to analyzing the genetic diversity of potato using various statistical and multivariate analysis methods in R.</p>
 </a></div>
@@ -928,7 +1022,35 @@ Franklin Santos
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="21" data-categories="Y29ycmVsYXRpb24lMkNjb3JyciUyMHBhY2thZ2UlMkNjb3JyZWxhdGlvbiUyMHBsb3Q=" data-listing-date-sort="1695182400000" data-listing-file-modified-sort="1699205044493" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="414">
+<div class="quarto-post image-right" data-index="22" data-categories="YWdyaWN1bHR1cmElMkNCb2xpdmlhJTJDRkFPU1RBVCUyQ21hJUMzJUFEeiUyQ3BhcGElMkNSJTJDYW4lQzMlQTFsaXNpcy1yZXByb2R1Y2libGU=" data-listing-date-sort="1780286400000" data-listing-file-modified-sort="1796221381005" data-listing-date-modified-sort="1796221381000" data-listing-reading-time-sort="33" data-listing-word-count-sort="6562">
+<div class="thumbnail"><a href="./posts/yield_pred/index.html" class="no-external">
+
+<p class="card-img-top"><img loading='lazy' src="posts/yield_pred/index_files/figure-html/fig-rendimiento-1.png"  class="thumbnail-image card-img"/></p>
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/yield_pred/index.html" class="no-external">Rendimiento de maíz (<em>Zea mays</em> L.) y papa (<em>Solanum tuberosum</em> L.) en Bolivia y siete países de Sudamérica, 1961–2024: tendencias y brechas de crecimiento</a>
+</h3>
+<div class="listing-subtitle">
+<a href="./posts/yield_pred/index.html" class="no-external">Un análisis reproducible con datos de FAOSTAT</a>
+</div>
+<div class="delink listing-description"><a href="./posts/yield_pred/index.html" class="no-external">
+<strong>Contexto.</strong> El rendimiento por unidad de superficie permite comparar el desempeño productivo de los sistemas agrícolas, pero su interpretación entre países depende de la…<strong></strong><em></em><em></em><strong></strong><strong></strong><strong></strong>
+</a></div>
+</div>
+<div class="metadata">
+<a href="./posts/yield_pred/index.html" class="no-external">
+<div class="listing-date">
+Jun 1, 2026
+</div>
+<div class="listing-author">
+Franklin Santos
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="23" data-categories="Y29ycmVsYXRpb24lMkNjb3JyciUyMHBhY2thZ2UlMkNjb3JyZWxhdGlvbiUyMHBsb3Q=" data-listing-date-sort="1695182400000" data-listing-file-modified-sort="1699205044493" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="414">
 <div class="thumbnail"><a href="./posts/corrr/index.html" class="no-external">
 
 <img loading="lazy" src="./posts/corrr/cor.png" class="thumbnail-image">
@@ -938,6 +1060,9 @@ Franklin Santos
 <h3 class="no-anchor listing-title">
 <a href="./posts/corrr/index.html" class="no-external">The corrr package in R: A powerful tool for exploring correlations</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/corrr/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/corrr/index.html" class="no-external">
 <p>It is a tool for exploring correlations, and it makes it possible to easily perform routine tasks when exploring correlation matrices.</p>
 </a></div>
@@ -953,7 +1078,7 @@ Franklin Santos
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="22" data-categories="U2Nob2xhcnNoaXAlMkNNYXN0ZXIlMjBTY2llbmNlJTJDQUdDSUQlMjBDaGlsZQ==" data-listing-date-sort="1712203200000" data-listing-file-modified-sort="1712251102910" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="399">
+<div class="quarto-post image-right" data-index="24" data-categories="U2Nob2xhcnNoaXAlMkNNYXN0ZXIlMjBTY2llbmNlJTJDQUdDSUQlMjBDaGlsZQ==" data-listing-date-sort="1712203200000" data-listing-file-modified-sort="1712251102910" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="399">
 <div class="thumbnail"><a href="./posts/chile/index.html" class="no-external">
 
 <img loading="lazy" src="./posts/chile/fs.jpg" class="thumbnail-image">
@@ -963,6 +1088,9 @@ Franklin Santos
 <h3 class="no-anchor listing-title">
 <a href="./posts/chile/index.html" class="no-external">Un Viaje de Sueños: Camino a la Universidad Austral de Chile</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/chile/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/chile/index.html" class="no-external">
 <p>Recuerden: donde hay voluntad, hay camino, y con la guía divina, los límites son solo el comienzo de nuevas posibilidades.</p>
 </a></div>
@@ -978,16 +1106,19 @@ Franklin Santos
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="23" data-categories="Y3JkJTJDYWdyb1IlMjBwYWNrYWdlJTJDRXhwZXJpbWVudGFsJTIwRGVzaWdu" data-listing-date-sort="1698120000000" data-listing-file-modified-sort="1700439879638" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1057">
+<div class="quarto-post image-right" data-index="25" data-categories="Y3JkJTJDYWdyb1IlMjBwYWNrYWdlJTJDRXhwZXJpbWVudGFsJTIwRGVzaWdu" data-listing-date-sort="1698120000000" data-listing-file-modified-sort="1700439879638" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1057">
 <div class="thumbnail"><a href="./posts/crd/index.html" class="no-external">
 
-<img loading="lazy" src="./posts/crd/cr.png" class="thumbnail-image">
+<img loading="lazy" data-src="./posts/crd/cr.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="./posts/crd/index.html" class="no-external">Unveiling the Power of Completely Randomized Design (CRD) in Crop Science Experiments</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/crd/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/crd/index.html" class="no-external">
 <p>CRD is a statistical method that serves as a robust tool for comparing the effects of different treatments on a single factor within crop experiments.</p>
 </a></div>
@@ -1003,16 +1134,19 @@ Franklin Santos
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="24" data-categories="Z2dwbG90MiUyQ2ZhY2V0X3dyYXAlMkNmYWNldF9ncmlk" data-listing-date-sort="1684123200000" data-listing-file-modified-sort="1687042230558" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="516">
+<div class="quarto-post image-right" data-index="26" data-categories="Z2dwbG90MiUyQ2ZhY2V0X3dyYXAlMkNmYWNldF9ncmlk" data-listing-date-sort="1684123200000" data-listing-file-modified-sort="1687042230558" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="516">
 <div class="thumbnail"><a href="./posts/facet_ggplot2/index.html" class="no-external">
 
-<img loading="lazy" src="./posts/facet_ggplot2/ggp.png" class="thumbnail-image">
+<img loading="lazy" data-src="./posts/facet_ggplot2/ggp.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="./posts/facet_ggplot2/index.html" class="no-external">ggplot2: facet_wrap, facet_grid</a>
 </h3>
+<div class="listing-subtitle">
+<a href="./posts/facet_ggplot2/index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./posts/facet_ggplot2/index.html" class="no-external">
 <p>facet_grid y facet_wrap son funciones poderosas de ggplot2 que permiten dividir un gráfico en múltiples paneles según variables categóricas. Estas funciones son útiles para explorar la relación entre variables en diferentes subconjuntos de datos y ayudan a visualizar patrones y tendencias de manera más efectiva.</p>
 </a></div>
@@ -1028,16 +1162,19 @@ Franklin Santos
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="25" data-listing-file-modified-sort="1672706082353" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-right" data-index="27" data-listing-file-modified-sort="1672706082353" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="thumbnail"><a href="./index.html" class="no-external">
 
-<p class="card-img-top"><img data-src="posts/anova_repeated/plot.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' data-src="posts/heritability/plot_here.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="./index.html" class="no-external"></a>
 </h3>
+<div class="listing-subtitle">
+<a href="./index.html" class="no-external"></a>
+</div>
 <div class="delink listing-description"><a href="./index.html" class="no-external">
 
 

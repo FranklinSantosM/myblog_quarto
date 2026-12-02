@@ -1,0 +1,531 @@
+---
+title: "Evolución de la productividad y variabilidad del rendimiento de maíz y papa en Bolivia y países vecinos, 1961–2024"
+subtitle: "Un análisis reproducible con datos de FAOSTAT"
+author:
+  - name: "Franklin Santos"
+    url: https://www.franklinsantos.com
+    affiliation: Universidad Austral de Chile
+    orcid: 0000-0002-7509-2910
+    email: franklin25santos@gmail.com
+    corresponding: true
+date: "2026-06-01"
+date-modified: last-modified
+lang: es
+categories: [agricultura, Bolivia, FAOSTAT, maíz, papa, R, análisis-reproducible]
+citation:
+  url: "https://franklinsantos.com/posts/yield_pred/"
+  doi: "10.5281/zenodo.24753807"
+number-sections: true
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: true
+    code-summary: "Mostrar código"
+    code-tools: true
+    fig-cap-location: bottom
+    tbl-cap-location: top
+execute:
+  echo: true
+  warning: false
+  message: false
+#bibliography: references.bib
+---
+
+
+```{=html}
+<style>
+body {
+text-align: justify}
+</style>
+```
+
+## Resumen {.unnumbered}
+
+**Contexto.** El rendimiento por unidad de superficie permite comparar el desempeño productivo de los sistemas agrícolas, pero su interpretación entre países depende de la calidad y la estabilidad de las series estadísticas. Las diferencias entre tendencias productivas y fluctuaciones de los registros pueden alterar las comparaciones internacionales. **Objetivo.** Comparar la evolución del rendimiento de maíz (*Zea mays* L.) y papa (*Solanum tuberosum* L.) en Bolivia y siete países sudamericanos (Argentina, Brasil, Chile, Colombia, Ecuador, Paraguay y Perú) entre 1961 y 2024. **Métodos.** Se utilizaron las estadísticas de producción de cultivos de FAOSTAT. El rendimiento se recalculó como la producción dividida por la superficie cosechada y se contrastó con el valor oficial; los vacíos internos se interpolaron linealmente y los valores atípicos se identificaron mediante el rango intercuartílico (IQR) aplicado a las variaciones interanuales. La tasa de crecimiento anual compuesta (TCAC) para 2000–2024 se estimó sobre medias móviles centradas de cinco años. **Resultados.** El rendimiento de Bolivia aumentó 0,86 % año⁻¹ en maíz y 0,52 % año⁻¹ en papa. En maíz, cinco países registraron tasas superiores, con un máximo de 5,66 % año⁻¹ en Ecuador, mientras que Chile y Argentina combinaron los mayores niveles de rendimiento con tasas de crecimiento inferiores a la boliviana. En papa, Paraguay fue el único país con una TCAC menor (−4,81 % año⁻¹), aunque su serie presentó una volatilidad extrema. **Conclusiones.** El rendimiento boliviano creció en ambos cultivos, pero a un ritmo inferior al de la mayoría de los países de comparación. Por ello, las tasas calculadas a partir de series volátiles deben interpretarse con cautela y someterse a análisis de robustez. El procesamiento se integra en un único documento reproducible.
+
+**Palabras clave**: rendimiento agrícola, brecha de rendimiento, *Zea mays*, *Solanum tuberosum*, Bolivia, FAOSTAT, tasa de crecimiento anual compuesta, análisis reproducible.
+
+## Abstract {.unnumbered}
+
+**Background.** Crop yield per unit area provides an aggregate measure of agricultural performance, but cross-country comparisons depend on the quality and stability of national statistical series. Differences between underlying production trends and fluctuations in reported data can affect the interpretation of these comparisons. **Aim.** To compare yield trends for maize (*Zea mays* L.) and potato (*Solanum tuberosum* L.) in Bolivia and seven South American countries from 1961 to 2024. **Methods.** FAOSTAT crop production statistics were used. Yield was recalculated as production divided by harvested area and checked against the official value; internal gaps were linearly interpolated, and outliers were identified using the interquartile-range (IQR) criterion applied to year-on-year changes. The 2000–2024 compound annual growth rate (CAGR) was estimated from centred five-year moving averages. **Results.** Bolivian yields increased by 0.86% yr⁻¹ in maize and 0.52% yr⁻¹ in potato. In maize, five comparison countries recorded higher growth rates, reaching 5.66% yr⁻¹ in Ecuador, whereas Chile and Argentina combined the highest yield levels with lower growth rates than Bolivia. In potato, Paraguay was the only country with a lower CAGR (−4.81% yr⁻¹), although its series showed extreme volatility. **Conclusions.** Yield increased in Bolivia for both crops, but more slowly than in most comparison countries. Growth rates derived from volatile series should therefore be interpreted cautiously and subjected to robustness checks. All processing steps are integrated into a single reproducible document.
+
+**Keywords**: crop yield, yield gap, *Zea mays*, *Solanum tuberosum*, Bolivia, FAOSTAT, compound annual growth rate, reproducible research.
+
+---
+
+## Introducción
+
+El rendimiento por unidad de superficie constituye una medida integradora de la productividad agrícola y permite examinar el desempeño de los sistemas de cultivo. Su magnitud refleja la interacción entre el genotipo, el ambiente y el manejo agronómico (G × A × M), por lo que se utiliza como un indicador relevante para analizar la seguridad alimentaria y el crecimiento rural en América Latina (Fuglie et al., 2021). La diferencia entre el rendimiento observado y el alcanzable en un ambiente determinado —denominada *brecha de rendimiento*— ofrece un marco para identificar oportunidades de intensificación sostenible (Lobell et al., 2009; van Ittersum et al., 2013). Sin embargo, las tendencias históricas de los cultivos básicos no siempre permiten cubrir la demanda proyectada y, en algunas regiones, muestran señales de estancamiento (Ray et al., 2013; Grassini et al., 2013). En consecuencia, comparar la evolución del rendimiento es relevante para evaluar el progreso productivo y las brechas que persisten entre países.
+
+El maíz y la papa representan sistemas productivos contrastantes cuya comparación permite examinar la evolución del rendimiento en distintos contextos agroecológicos. La papa, originaria y domesticada en los Andes, se cultiva en ambientes con amplia diversidad de variedades nativas y exposición variable a heladas, sequías y enfermedades como el tizón tardío (*Phytophthora infestans*) (Fry et al., 2015; Devaux et al., 2014). El maíz, en cambio, comprende desde sistemas de valle basados en variedades locales y producción en secano hasta sistemas de tierras bajas que utilizan híbridos, fertilización y doble cultivo anual. Por tanto, los promedios nacionales de ambos cultivos reúnen condiciones ambientales y prácticas de manejo heterogéneas, que deben considerarse al interpretar las diferencias entre países.
+
+La comparación internacional del rendimiento requiere considerar la calidad de las series estadísticas y no solo sus valores registrados. Los datos nacionales pueden diferir en cobertura temporal, procedimientos de estimación y proporción de observaciones oficiales; además, los vacíos y las variaciones interanuales extremas pueden distorsionar las tendencias. Si estas características no se examinan, las diferencias observadas podrían reflejar tanto cambios productivos como problemas de medición. Por ello, este trabajo aborda la siguiente pregunta:
+
+> **¿Cómo ha cambiado el rendimiento del maíz y de la papa en Bolivia en comparación con siete países sudamericanos entre 1961 y 2024?**
+
+El análisis busca establecer si Bolivia ha reducido la distancia productiva respecto de otros países sudamericanos o si la brecha de rendimiento se mantiene. Para ello, se plantean tres objetivos: (i) caracterizar la evolución del rendimiento de ambos cultivos mediante una metodología común; (ii) estimar y comparar la tasa de crecimiento anual compuesta (TCAC) entre 2000 y 2024; y (iii) evaluar la influencia de los valores atípicos y de la calidad de los datos sobre las tasas estimadas. La hipótesis de trabajo sostiene que el rendimiento boliviano creció a una tasa inferior a la media de los siete países de comparación en ambos cultivos. De confirmarse, este patrón sería compatible con la persistencia o ampliación de la brecha respecto de esos países.
+
+## Materiales y métodos {#sec-metodos}
+
+### Fuente de datos y selección de series
+
+La base de datos de FAOSTAT proporciona una fuente común para comparar la evolución del rendimiento entre países y cultivos. Se utilizaron las *Estadísticas de Producción de Cultivos y Ganado* (FAO, 2024), descargadas en su versión para las Américas, y se seleccionaron ocho países: Bolivia, Argentina, Brasil, Chile, Colombia, Ecuador, Paraguay y Perú. El análisis incluyó dos cultivos —«Maize (corn)» y «Potatoes», según la nomenclatura de FAOSTAT— y tres variables: superficie cosechada (ha), producción (t) y rendimiento (kg ha⁻¹). Los países de comparación se eligieron por su pertenencia a Sudamérica y por la disponibilidad de las series requeridas, aunque no todos comparten frontera con Bolivia. Esta selección establece una base estadística común para el análisis regional.
+
+### Cálculo y validación del rendimiento
+
+El recálculo del rendimiento permite comprobar la coherencia entre las variables de producción y superficie cosechada. Para cada observación, el rendimiento se obtuvo dividiendo la producción por la superficie cosechada y convirtiendo las toneladas a kilogramos (@eq-rend). Luego, el resultado se contrastó con el rendimiento publicado por FAO mediante la diferencia porcentual entre ambos valores. Esta comprobación permitió evaluar la consistencia interna de los registros utilizados.
+
+$$
+\text{Rendimiento}_\text{calc}\;(\text{kg ha}^{-1}) = \frac{\text{Producción (t)} \times 1\,000}{\text{Superficie cosechada (ha)}}
+$$ {#eq-rend}
+
+La calidad estadística de las series se examinó mediante la proporción de observaciones identificadas con la bandera oficial (`Flag = "A"`) en cada país. Este indicador permite distinguir la fracción de registros clasificados como oficiales de aquellos que presentan otra condición de reporte. La proporción se calculó sobre las observaciones seleccionadas para los dos cultivos y las tres variables. Así, la comparación de rendimientos se acompaña de una referencia explícita sobre la condición de los datos de origen.
+
+### Tratamiento de vacíos
+
+La interpolación lineal se utilizó para completar los vacíos internos sin extender artificialmente los extremos de las series. El procedimiento se aplicó por país y cultivo mediante `zoo::na.approx` (Zeileis y Grothendieck, 2005), utilizando los valores observados que preceden y siguen a cada dato faltante. No se realizaron extrapolaciones antes del primer registro ni después del último. De este modo, el tratamiento conserva la cobertura temporal observada y limita la imputación a los intervalos internos.
+
+### Detección de valores atípicos
+
+La detección de valores atípicos se basó en las variaciones interanuales del rendimiento, con el fin de identificar cambios que se apartaran del comportamiento general de cada cultivo. La variación se calculó como el cambio porcentual entre dos años consecutivos (@eq-var). Para cada cultivo, los límites se establecieron mediante el criterio de Tukey (1977), aplicando 1,5 veces el rango intercuartílico (IQR) a las variaciones de todos los países (@eq-iqr). Este criterio permitió localizar fluctuaciones extremas con una regla común dentro de cada cultivo.
+
+$$
+\Delta_t = \left(\frac{Y_t}{Y_{t-1}} - 1\right) \times 100
+$$ {#eq-var}
+
+$$
+[\,Q_1 - 1{,}5\cdot \text{IQR},\; Q_3 + 1{,}5\cdot \text{IQR}\,]
+$$ {#eq-iqr}
+
+Los valores identificados como atípicos se conservaron en las series para evitar eliminar episodios que pudieran representar cambios reales. En lugar de sustituirlos o excluirlos, se redujo su influencia mediante el suavizado posterior. Esta decisión permite mantener la información original y, al mismo tiempo, moderar el efecto de fluctuaciones puntuales en la estimación de las tendencias.
+
+### Suavizado y tasa de crecimiento
+
+El suavizado se aplicó para reducir la influencia de las fluctuaciones interanuales sobre la comparación de tendencias. Para ello, cada serie se transformó mediante una media móvil centrada de cinco años, con un mínimo de tres observaciones por ventana. Sobre las series suavizadas se calculó la TCAC para el periodo 2000–2024 (@eq-tcac), donde $MA_t$ representa la media móvil correspondiente al año $t$. Así, la tasa resume el cambio relativo entre los valores suavizados de los años inicial y final.
+
+$$
+\text{TCAC} = \left[\left(\frac{MA_{2024}}{MA_{2000}}\right)^{\frac{1}{24}} - 1\right] \times 100
+$$ {#eq-tcac}
+
+La estimación presenta una limitación en los extremos de la serie porque la ventana centrada no dispone del mismo número de años en todas las posiciones. En particular, la media móvil de 2024 incluye únicamente las observaciones de 2022 a 2024, en lugar de cinco años completos. Por tanto, el valor final puede ser más sensible a las fluctuaciones recientes que los valores intermedios. Esta condición debe tenerse en cuenta al interpretar la TCAC y se retoma en la sección de limitaciones (@sec-limitaciones).
+
+### Reproducibilidad y código {#sec-codigo}
+
+La integración del flujo de trabajo en Quarto permite reproducir el procesamiento y actualizar los resultados desde una única fuente de código. El documento utiliza R (R Core Team, 2024), junto con los paquetes `tidyverse` (Wickham et al., 2019) y `zoo`, para descargar, organizar y analizar las series de ambos cultivos. El bloque siguiente genera los objetos que alimentan las tablas, figuras y cifras incorporadas en el texto. Como la descarga se realiza directamente desde FAOSTAT en cada ejecución, los resultados numéricos pueden cambiar cuando la FAO revise sus registros.
+
+```{r}
+#| label: setup
+#| code-fold: true
+#| code-summary: "Código: carga FAOSTAT + procesamiento + análisis (maíz y papa)"
+
+library(tidyverse)
+library(zoo)
+library(knitr)
+
+options(OutDec = ",")   # coma decimal en tablas y figuras
+fecha_descarga <- Sys.Date()
+
+URL <- "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_Americas.zip"
+
+load_faostat <- function(url) {
+  zip_path <- tempfile(fileext = ".zip")
+  download.file(url, zip_path, mode = "wb", quiet = TRUE)
+  on.exit(unlink(zip_path), add = TRUE)
+  info     <- unzip(zip_path, list = TRUE)
+  csvs     <- info$Name[grepl("\\.csv$", info$Name) & !grepl("NOFLAG", info$Name)]
+  main_csv <- csvs[which.max(info$Length[match(csvs, info$Name)])]
+  tmp_dir  <- tempfile(); dir.create(tmp_dir)
+  unzip(zip_path, files = main_csv, exdir = tmp_dir)
+  raw <- read_csv(file.path(tmp_dir, main_csv),
+                  locale = locale(encoding = "latin1"),
+                  show_col_types = FALSE)
+  flag_csv <- info$Name[grepl("Flag", info$Name)]
+  flags <- if (length(flag_csv) > 0) {
+    unzip(zip_path, files = flag_csv[1], exdir = tmp_dir)
+    read_csv(file.path(tmp_dir, flag_csv[1]),
+             locale = locale(encoding = "latin1"),
+             show_col_types = FALSE)
+  } else NULL
+  if ("Year" %in% names(raw)) {
+    df <- raw
+  } else {
+    ycols <- names(raw)[grepl("^Y[0-9]+$", names(raw))]
+    df <- raw |> select(Area, Item, Element, Unit, all_of(ycols)) |>
+      pivot_longer(all_of(ycols), names_to = "Year", values_to = "Value")
+    fcols <- paste0(ycols, "F")
+    if (all(fcols %in% names(raw))) {
+      df$Flag <- raw |> select(all_of(fcols)) |>
+        pivot_longer(everything(), values_to = "Flag") |> pull(Flag)
+    }
+    df <- df |> mutate(Year = as.integer(sub("^Y", "", Year)))
+  }
+  if (!"Flag" %in% names(df)) df$Flag <- NA_character_
+  df <- df |> select(Area, Item, Element, Year, Unit, Value, Flag) |>
+    filter(!is.na(Value))
+  list(data = df, flags = flags)
+}
+
+faostat <- load_faostat(URL)
+df      <- faostat$data
+flags   <- faostat$flags
+
+countries <- c("Bolivia (Plurinational State of)", "Peru", "Ecuador", "Colombia",
+               "Chile", "Argentina", "Brazil", "Paraguay")
+crops     <- c("Maize (corn)", "Potatoes")
+elements  <- c("Area harvested", "Production", "Yield")
+
+sub <- df |>
+  filter(Area %in% countries, Item %in% crops, Element %in% elements) |>
+  mutate(Area = str_replace(Area, " \\(.*\\)", ""),
+         Area = recode(Area, Peru = "Perú", Brazil = "Brasil"))
+
+wide <- sub |>
+  pivot_wider(id_cols = c(Area, Item, Year),
+              names_from  = Element,
+              values_from = Value,
+              values_fn   = mean) |>
+  mutate(Yield_calc = Production * 1000 / `Area harvested`,
+         diff_pct   = (Yield_calc / Yield - 1) * 100)
+
+center_roll_mean <- function(x, k = 5, min_obs = 3) {
+  half <- floor(k / 2); n <- length(x)
+  sapply(seq_len(n), function(i) {
+    idx  <- max(1, i - half):min(n, i + half)
+    vals <- x[idx]
+    if (sum(!is.na(vals)) >= min_obs) mean(vals, na.rm = TRUE) else NA_real_
+  })
+}
+
+analizar_cultivo <- function(crop_name) {
+  tabla <- wide |>
+    filter(Item == crop_name) |>
+    select(Year, Area, Yield) |>
+    pivot_wider(names_from = Area, values_from = Yield) |>
+    arrange(Year) |>
+    mutate(across(-Year, ~ if (sum(!is.na(.x)) >= 2)
+      na.approx(.x, na.rm = FALSE) else .x))
+  
+  change <- tabla |> mutate(across(-Year, ~ (.x / lag(.x) - 1) * 100))
+  vals   <- change |> select(-Year) |> unlist(use.names = FALSE)
+  q1 <- quantile(vals, 0.25, na.rm = TRUE)
+  q3 <- quantile(vals, 0.75, na.rm = TRUE)
+  low  <- q1 - 1.5 * (q3 - q1)
+  high <- q3 + 1.5 * (q3 - q1)
+  outliers <- change |>
+    pivot_longer(-Year, names_to = "Area", values_to = "change") |>
+    filter(change < low | change > high) |>
+    arrange(desc(abs(change)))
+  
+  ma    <- tabla |> mutate(across(-Year, center_roll_mean))
+  start <- 2000; end <- max(ma$Year)
+  cagr  <- sapply(setdiff(names(ma), "Year"), function(p) {
+    y_end   <- ma[[p]][ma$Year == end]
+    y_start <- ma[[p]][ma$Year == start]
+    ((y_end / y_start)^(1 / (end - start)) - 1) * 100
+  })
+  
+  list(tabla    = tabla,
+       ma       = ma,
+       cagr     = sort(round(cagr, 2), decreasing = TRUE),
+       outliers = outliers,
+       low      = low, high = high,
+       start    = start, end = end)
+}
+
+resultados <- purrr::map(set_names(crops, crops), analizar_cultivo)
+
+tabla_calidad <- sub |>
+  group_by(Area) |>
+  summarise(Pct_oficial = round(mean(Flag == "A") * 100, 1),
+            Observaciones = n(), .groups = "drop") |>
+  arrange(Pct_oficial)
+
+# Validación: rendimiento recalculado vs. rendimiento oficial FAO
+validacion <- wide |>
+  filter(is.finite(diff_pct)) |>
+  group_by(Item) |>
+  summarise(n          = n(),
+            mediana    = median(abs(diff_pct)),
+            percentil95 = quantile(abs(diff_pct), 0.95),
+            maximo     = max(abs(diff_pct)), .groups = "drop") |>
+  mutate(Item = factor(Item, levels = crops, labels = c("Maíz", "Papa")))
+
+resumen_cagr <- purrr::map_dfr(crops, function(c) {
+  tibble(Pais = names(resultados[[c]]$cagr),
+         TCAC = as.numeric(resultados[[c]]$cagr),
+         Cultivo = c)
+}) |>
+  pivot_wider(names_from = Cultivo, values_from = TCAC) |>
+  arrange(desc(`Maize (corn)`))
+
+resumen_ma <- purrr::map_dfr(crops, function(c) {
+  resultados[[c]]$ma |>
+    pivot_longer(-Year, names_to = "Area", values_to = "Yield") |>
+    mutate(Cultivo = c)
+}) |>
+  mutate(Cultivo = factor(Cultivo, levels = crops, labels = c("Maíz", "Papa")))
+
+resumen_medio <- purrr::map_dfr(crops, function(c) {
+  resultados[[c]]$ma |>
+    filter(Year >= max(Year) - 4) |>
+    summarise(across(-Year, ~ mean(.x, na.rm = TRUE))) |>
+    pivot_longer(everything(), names_to = "Area", values_to = "rendimiento") |>
+    mutate(Cultivo = c)
+}) |>
+  mutate(Cultivo = factor(Cultivo, levels = crops, labels = c("Maíz", "Papa")),
+         Area    = fct_reorder(Area, rendimiento))
+
+resumen_outliers <- purrr::map_dfr(crops, function(c) {
+  head(resultados[[c]]$outliers, 8) |>
+    mutate(Cultivo = c, change = round(change, 1)) |>
+    select(Cultivo, Year, Area, change)
+}) |>
+  mutate(Cultivo = factor(Cultivo, levels = crops, labels = c("Maíz", "Papa")))
+
+# Rangos IQR por cultivo
+rangos_iqr <- purrr::map_dfr(crops, function(c) {
+  tibble(Cultivo = c,
+         `Límite inferior (%)` = round(resultados[[c]]$low, 1),
+         `Límite superior (%)` = round(resultados[[c]]$high, 1))
+}) |>
+  mutate(Cultivo = factor(Cultivo, levels = crops, labels = c("Maíz", "Papa")))
+```
+
+```{r}
+#| label: metricas
+#| include: false
+
+# Cifras que se citan en línea en el texto (se actualizan con cada ejecución)
+fmt <- function(x, d = 2) format(round(x, d), decimal.mark = ",", nsmall = d)
+
+tcm <- resultados[["Maize (corn)"]]$cagr   # TCAC maíz, orden decreciente
+tcp <- resultados[["Potatoes"]]$cagr       # TCAC papa, orden decreciente
+n_m <- length(tcm); n_p <- length(tcp)
+pos_m <- match("Bolivia", names(tcm))
+pos_p <- match("Bolivia", names(tcp))
+
+vm  <- tcm[names(tcm) != "Bolivia"]        # países de comparación
+vp  <- tcp[names(tcp) != "Bolivia"]
+vp2 <- vp[names(vp) != "Paraguay"]         # sensibilidad: sin Paraguay
+
+rel_m  <- tcm[["Bolivia"]] / mean(vm)  * 100
+rel_p  <- tcp[["Bolivia"]] / mean(vp)  * 100
+rel_p2 <- tcp[["Bolivia"]] / mean(vp2) * 100
+
+nivel_bol <- resumen_medio |> filter(Area == "Bolivia") |>
+  select(Cultivo, rendimiento) |> deframe()
+```
+
+## Resultados
+
+### Calidad y validación de los datos
+
+La cobertura de observaciones con bandera oficial fue elevada en varios países, aunque no fue homogénea en toda la muestra (@tbl-calidad). Bolivia, Chile, Brasil, Ecuador y Perú registraron un 100 % de observaciones con bandera A. En contraste, la proporción fue de 83,3 % en Argentina y 85,7 % en Paraguay, lo que indica una mayor presencia de registros sin esa clasificación oficial. Por esta razón, las fluctuaciones de las series de estos dos países, en particular las de Paraguay, requieren una interpretación más cautelosa.
+
+```{r}
+#| label: tbl-calidad
+#| tbl-cap: "Proporción de valores oficiales (bandera A) y número de observaciones por país en la selección analizada."
+#| code-fold: true
+
+kable(tabla_calidad,
+      col.names = c("País", "Valores oficiales (%)", "N observaciones"),
+      align = c("l", "r", "r"))
+```
+
+La comparación entre el rendimiento recalculado y el valor oficial permite comprobar la consistencia de las magnitudes utilizadas en el análisis. La @tbl-validacion resume la diferencia absoluta porcentual para ambos cultivos y considera el conjunto de países y años disponibles. La mediana describe la discrepancia típica, mientras que el percentil 95 y el máximo muestran la magnitud de las diferencias más elevadas. En conjunto, estos estadísticos permiten valorar si el recálculo reproduce adecuadamente los valores publicados por FAO.
+
+```{r}
+#| label: tbl-validacion
+#| tbl-cap: "Diferencia absoluta (%) entre el rendimiento recalculado y el rendimiento oficial FAO, por cultivo (todos los países y años)."
+#| code-fold: true
+
+kable(validacion,
+      col.names = c("Cultivo", "N", "Mediana", "Percentil 95", "Máximo"),
+      align = c("l", "r", "r", "r", "r"),
+      digits = 2)
+```
+
+### Evolución del rendimiento
+
+La evolución temporal evidencia diferencias entre países tanto en el nivel de rendimiento como en la estabilidad de las series. La @fig-rendimiento muestra que, en maíz, Chile y Argentina mantuvieron los mayores niveles absolutos, mientras que Bolivia se situó entre los valores más bajos; su media suavizada para 2020–2024 fue de `r fmt(nivel_bol[["Maíz"]], 0)` kg ha⁻¹. En papa, las diferencias entre niveles nacionales fueron menos amplias, aunque las trayectorias presentaron una variabilidad temporal mayor. Por tanto, la comparación de ambos cultivos requiere considerar conjuntamente la magnitud del rendimiento y la estabilidad de su evolución.
+
+```{r}
+#| label: fig-rendimiento
+#| fig-cap: "Rendimiento suavizado (media móvil centrada de 5 años) de maíz y papa por país, 1961–2024. Bolivia se muestra en naranja; el resto de países, en gris."
+#| fig-width: 11
+#| fig-height: 5
+#| code-fold: true
+
+colores <- setNames(rep("gray70", length(unique(resumen_ma$Area))),
+                    unique(resumen_ma$Area))
+colores["Bolivia"] <- "orange"
+
+ggplot(resumen_ma, aes(x = Year, y = Yield, color = Area, group = Area)) +
+  geom_line(linewidth = 0.7) +
+  scale_color_manual(values = colores, name = "País") +
+  facet_wrap(~ Cultivo, scales = "free_y") +
+  labs(x = "Año", y = expression("Rendimiento (kg " * ha^-1 * ")")) +
+  theme_minimal(base_size = 11)
+```
+
+El rendimiento del último quinquenio ofrece una referencia para comparar los niveles recientes entre países. La @fig-comparacion presenta la media de las series suavizadas para 2020–2024, lo que reduce la influencia de un único año sobre la comparación. Esta síntesis permite observar la posición relativa de Bolivia al final del periodo analizado. Su interpretación complementa las trayectorias temporales mostradas en la figura anterior.
+
+```{r}
+#| label: fig-comparacion
+#| fig-cap: "Rendimiento medio del último quinquenio (2020–2024) por país y cultivo, calculado sobre la serie suavizada. Bolivia en naranja."
+#| fig-width: 11
+#| fig-height: 5
+#| code-fold: true
+
+ggplot(resumen_medio, aes(x = rendimiento, y = Area, fill = Area == "Bolivia")) +
+  geom_col(show.legend = FALSE) +
+  scale_fill_manual(values = c(`TRUE` = "orange", `FALSE` = "gray70")) +
+  facet_wrap(~ Cultivo, scales = "free_x") +
+  labs(x = expression("Rendimiento medio 2020–2024 (kg " * ha^-1 * ")"), y = NULL) +
+  theme_minimal(base_size = 11)
+```
+
+### Tasa de crecimiento anual compuesta del rendimiento
+
+Las diferencias en el ritmo de crecimiento permiten complementar la comparación de los niveles absolutos de rendimiento. La @tbl-cagr presenta la TCAC para 2000–2024 en los dos cultivos y los ocho países incluidos en el análisis. Al calcularse sobre medias móviles centradas, esta tasa resume el cambio entre los valores suavizados del inicio y del final del periodo. Los resultados deben interpretarse junto con la magnitud y la volatilidad de cada serie.
+
+```{r}
+#| label: tbl-cagr
+#| tbl-cap: "Tasa de crecimiento anual compuesta (TCAC) del rendimiento, 2000–2024 (% año⁻¹), calculada sobre medias móviles de 5 años."
+#| code-fold: true
+
+kable(resumen_cagr,
+      col.names = c("País", "Maíz (%)", "Papa (%)"),
+      align = c("l", "r", "r"),
+      digits = 2)
+```
+
+El crecimiento del rendimiento de maíz en Bolivia fue inferior al registrado por la mayoría de los países de comparación. La TCAC boliviana alcanzó `r fmt(tcm[["Bolivia"]])` % año⁻¹, con la posición `r pos_m` de `r n_m` en el orden decreciente. Ecuador (`r fmt(tcm[["Ecuador"]])` %), Colombia (`r fmt(tcm[["Colombia"]])` %), Paraguay (`r fmt(tcm[["Paraguay"]])` %), Brasil (`r fmt(tcm[["Brasil"]])` %) y Perú (`r fmt(tcm[["Perú"]])` %) presentaron tasas superiores. En cambio, Chile (`r fmt(tcm[["Chile"]])` %) y Argentina (`r fmt(tcm[["Argentina"]])` %), que registraron los mayores niveles de rendimiento (@fig-comparacion), crecieron más lentamente. La tasa boliviana representó `r fmt(rel_m, 0)` % de la media de los siete países de comparación (`r fmt(mean(vm))` % año⁻¹), lo que confirma el menor dinamismo relativo de Bolivia en este cultivo.
+
+En papa, Bolivia también presentó un crecimiento moderado frente a la mayoría de los países analizados, aunque la dispersión de las tasas exige una lectura más cuidadosa. El rendimiento boliviano aumentó `r fmt(tcp[["Bolivia"]])` % año⁻¹, lo que situó al país en la posición `r pos_p` de `r n_p`. Ecuador (`r fmt(tcp[["Ecuador"]])` %) y Brasil (`r fmt(tcp[["Brasil"]])` %) registraron las tasas más altas, seguidos de Chile (`r fmt(tcp[["Chile"]])` %), Perú (`r fmt(tcp[["Perú"]])` %), Colombia (`r fmt(tcp[["Colombia"]])` %) y Argentina (`r fmt(tcp[["Argentina"]])` %). Paraguay presentó una TCAC negativa (`r fmt(tcp[["Paraguay"]])` %), pero la volatilidad de su serie limita la interpretación de ese resultado y se analiza por separado. La tasa de Bolivia equivalió a `r fmt(rel_p, 0)` % de la media de los países de comparación (`r fmt(mean(vp))` % año⁻¹) y a `r fmt(rel_p2, 0)` % de esa media al excluir Paraguay (`r fmt(mean(vp2))` % año⁻¹). Esta diferencia muestra que el promedio regional es sensible a una sola serie extrema y que la posición relativa de Bolivia debe evaluarse con cautela.
+
+### Valores atípicos
+
+La magnitud y la distribución de los valores atípicos difirieron entre cultivos, lo que revela distintos grados de volatilidad en las series nacionales. La @tbl-atipicos reúne los ocho cambios interanuales más extremos identificados para cada cultivo. Los límites del criterio IQR, presentados en la @tbl-rangos-iqr, permiten establecer la amplitud del intervalo de variación utilizado para detectar esos episodios. Esta comparación ayuda a distinguir las fluctuaciones excepcionales de cada cultivo.
+
+```{r}
+#| label: tbl-atipicos
+#| tbl-cap: "Los ocho valores atípicos más extremos por cultivo (variación interanual del rendimiento, %)."
+#| code-fold: true
+
+kable(resumen_outliers,
+      col.names = c("Cultivo", "Año", "País", "Cambio (%)"),
+      align = c("l", "r", "l", "r"))
+```
+
+```{r}
+#| label: tbl-rangos-iqr
+#| tbl-cap: "Límites del criterio IQR para la variación interanual del rendimiento (%), por cultivo."
+#| code-fold: true
+
+kable(rangos_iqr,
+      col.names = c("Cultivo", "Límite inferior (%)", "Límite superior (%)"),
+      align = c("l", "r", "r"))
+```
+
+La serie de maíz presentó un intervalo de variación interanual más acotado que el observado en papa. Los límites del IQR se situaron entre `r fmt(resultados[["Maize (corn)"]]$low, 1)` % y `r fmt(resultados[["Maize (corn)"]]$high, 1)` %. Los valores atípicos se concentraron en Ecuador, con cuatro registros; Argentina, con tres; y Paraguay, con uno. Los cambios identificados oscilaron entre 45 % y 87 %, lo que muestra que incluso en este cultivo se produjeron episodios de variación considerable, aunque concentrados en pocos países.
+
+La papa mostró una volatilidad interanual considerablemente mayor que el maíz, como indica la amplitud del intervalo IQR (@tbl-rangos-iqr). Paraguay registró un aumento de 159,7 % en 2010 y una caída de 88,6 % en 2022, y concentró cuatro de los ocho valores atípicos más extremos. Ecuador presentó otros tres episodios, mientras que Bolivia registró uno en 1984 (+58,4 %). La caída paraguaya de 2022 forma parte de la ventana utilizada para calcular el valor suavizado de 2024 (2022–2024), por lo que influye directamente en la TCAC de ese país. Este efecto es relevante para interpretar la tasa negativa de Paraguay y se examina con mayor detalle en @sec-volatilidad.
+
+### Síntesis
+
+El análisis conjunto muestra un crecimiento positivo del rendimiento boliviano, pero también una desventaja relativa frente a la mayoría de los países de comparación. En maíz, cinco de los siete países registraron tasas superiores a la de Bolivia; en papa, fueron seis. La TCAC boliviana equivalió a `r fmt(rel_m, 0)` % de la media de comparación en maíz y a `r fmt(rel_p2, 0)` % en papa cuando se excluye Paraguay, lo que revela un dinamismo relativo reducido en ambos cultivos. Además, la variabilidad regional fue mayor en papa: sus tasas oscilaron entre `r fmt(min(tcp))` % en Paraguay y `r fmt(max(tcp))` % en Ecuador y Brasil, mientras que en maíz todas fueron positivas. En conjunto, estos resultados indican que las comparaciones de crecimiento deben considerar tanto las diferencias productivas como la calidad y volatilidad de las series.
+
+## Discusión
+
+### Principales hallazgos
+
+El principal hallazgo es que Bolivia mantiene un crecimiento positivo del rendimiento, pero no alcanza el ritmo observado en la mayoría de los países de comparación. Las TCAC de ambos cultivos muestran aumentos, por lo que los resultados no indican un colapso productivo. Sin embargo, Bolivia combina ese crecimiento más lento con niveles absolutos de rendimiento bajos, especialmente en maíz (@fig-comparacion). La coincidencia del patrón en dos cultivos con características productivas distintas sugiere que la brecha no puede interpretarse como un problema exclusivo de un solo rubro. En consecuencia, los resultados son compatibles con la persistencia de una desventaja productiva relativa, aunque no permiten determinar sus causas.
+
+### Posibles explicaciones agronómicas
+
+Las diferencias de crecimiento observadas pueden responder a factores estructurales, ambientales, tecnológicos y estadísticos, pero el diseño descriptivo no permite establecer relaciones causales. Las explicaciones que siguen deben entenderse como hipótesis interpretativas y no como mecanismos demostrados por este análisis. Cada una requiere contrastarse con información desagregada sobre ambientes, prácticas de manejo, insumos y características de las series. Esta distinción delimita el alcance de la discusión.
+
+**La heterogeneidad de los sistemas de producción puede contribuir a explicar los promedios nacionales de rendimiento.** En Bolivia, el promedio agrega sistemas de agricultura familiar de valles y altiplano, frecuentemente asociados al secano, al minifundio y a una mecanización limitada, junto con sistemas empresariales de tierras bajas (Colque, 2020). En papa, cultivo predominantemente familiar y de altura, esta composición podría tener un peso importante en el valor nacional. Por tanto, la desagregación por región y tipo de productor sería necesaria para evaluar esta hipótesis.
+
+**Las restricciones ambientales y sanitarias podrían limitar el potencial productivo de ambos cultivos.** En los ambientes andinos, la papa está expuesta a heladas, sequía y granizo, además de enfermedades como el tizón tardío y problemas asociados con la degeneración viral de la semilla (Fry et al., 2015; Devaux et al., 2014). En los valles, la producción de maíz basada en secano y variedades locales podría presentar limitaciones frente a sistemas que disponen de riego y utilizan híbridos. Estas posibilidades requieren datos locales de clima, sanidad y manejo para establecer su contribución efectiva.
+
+**La velocidad de difusión de tecnologías e innovaciones genéticas puede influir en las tendencias de rendimiento.** Las tasas observadas en Bolivia —0,52 % año⁻¹ en papa y 0,86 % año⁻¹ en maíz— son compatibles con un proceso gradual de adopción de semilla mejorada o certificada, fertilización, riego y asistencia técnica. El mayor crecimiento registrado en países como Ecuador y Brasil podría ser consistente con procesos de intensificación más rápidos, aunque el presente análisis no mide directamente esas diferencias. Para evaluar esta hipótesis se requieren series comparables sobre variedades, uso de insumos y acceso a tecnologías.
+
+**El nivel de rendimiento de partida puede modificar la tasa de crecimiento relativa de cada país.** En Chile y Argentina, las TCAC más bajas en maíz coinciden con niveles absolutos elevados, un patrón que podría ser consistente con una aproximación a la meseta de rendimiento y con menores ganancias porcentuales a medida que aumenta la productividad (Grassini et al., 2013). Bolivia, por el contrario, parte de niveles más bajos y, en principio, dispone de un margen mayor para mejorar. Sin embargo, esta interpretación debe comprobarse con estimaciones del rendimiento alcanzable para cada ambiente.
+
+**Las diferencias en los sistemas de registro pueden afectar la comparabilidad de las tendencias nacionales.** Una parte del crecimiento observado podría reflejar mejoras en la cobertura o en los procedimientos estadísticos, además de cambios reales de productividad. La menor proporción de observaciones con bandera oficial en Argentina y Paraguay (@tbl-calidad) evidencia que la condición de los registros no es homogénea entre países. Por ello, la interpretación de sus tasas debe considerar también la calidad de la información de origen.
+
+### Volatilidad y robustez de la TCAC {#sec-volatilidad}
+
+La TCAC de la papa en Paraguay muestra cómo un valor extremo puede condicionar una tasa calculada entre dos puntos. La tasa negativa (`r fmt(tcp[["Paraguay"]])` %) coincide con dos variaciones interanuales excepcionales: un aumento de 159,7 % en 2010 y una caída de 88,6 % en 2022. Esta última observación forma parte de la ventana utilizada para calcular el valor final de la media móvil, por lo que afecta directamente la estimación. Con la información disponible no es posible determinar si el descenso refleja una pérdida real de productividad o una fluctuación asociada con una serie volátil, una menor proporción de registros oficiales o una superficie cosechada reducida, en la que cambios absolutos pequeños pueden generar variaciones porcentuales grandes. En consecuencia, la TCAC paraguaya no debería utilizarse para situar a ese país por debajo de Bolivia sin examinar la superficie cosechada y repetir el cálculo con y sin valores atípicos. Este caso confirma la necesidad de evaluar la robustez de las tasas antes de establecer clasificaciones entre países.
+
+### Implicaciones
+
+Los resultados orientan la atención hacia el aumento del rendimiento por hectárea como una vía relevante para fortalecer la producción agrícola boliviana. Esta orientación resulta especialmente pertinente en ambientes donde la expansión de la superficie puede enfrentar restricciones, aunque el presente análisis no compara directamente el potencial de crecimiento del área y del rendimiento. Entre las áreas de intervención que merecen evaluación se encuentran la disponibilidad de material genético adaptado, la sanidad de la semilla, el manejo del agua y la fertilización, y el acceso a asistencia técnica. Las trayectorias de Ecuador y Brasil muestran que es posible registrar incrementos sostenidos en la región, pero este estudio no identifica las prácticas responsables de esos cambios. Por ello, las estrategias para Bolivia deberían evaluarse con información específica de cada cultivo y ambiente, sin asumir que una única intervención explica las diferencias observadas.
+
+### Limitaciones {#sec-limitaciones}
+
+La escala nacional limita la capacidad del análisis para representar la diversidad productiva de Bolivia. Los promedios utilizados no distinguen entre departamentos ni entre zonas agroecológicas del altiplano, los valles y los llanos. Además, el ítem «Maize (corn)» de FAOSTAT no separa maíz duro, amiláceo o choclo, ni diferencia sistemas de producción; en papa, el rendimiento corresponde al peso fresco de los tubérculos. Por tanto, las diferencias entre países pueden reflejar, en parte, composiciones distintas de cultivos y sistemas dentro de cada agregado nacional.
+
+El rendimiento por hectárea tampoco resume todas las dimensiones del desempeño agrícola. El indicador no representa directamente la sostenibilidad, la calidad nutricional, la estabilidad interanual ni la distribución del ingreso. En consecuencia, las tendencias descritas deben interpretarse como cambios en productividad física y no como una evaluación integral de los sistemas agrícolas.
+
+La TCAC presenta sensibilidad a la selección de los años inicial y final. En este estudio, la estimación depende de 2000 y 2024, y el valor final se obtiene de una ventana truncada que incluye únicamente 2022–2024. Además, los valores atípicos se conservaron y el suavizado solo atenúa su influencia; la variación porcentual también es asimétrica, de modo que aumentos y caídas de magnitud similar no son equivalentes. Para fortalecer la evaluación de tendencias, futuros análisis deberían incorporar pendientes de regresiones log-lineales, intervalos de confianza, análisis de sensibilidad al año inicial y alternativas basadas en diferencias logarítmicas.
+
+La cobertura temporal y el carácter descriptivo de los datos también condicionan el alcance de las conclusiones. Los registros de 2024 pueden ser preliminares y estar sujetos a revisión por FAO. Asimismo, el estudio no contrasta estadísticamente las diferencias entre TCAC ni identifica los factores que las generan. Por ello, las conclusiones se limitan a describir patrones comparativos y no permiten atribuir causalidad.
+
+## Conclusiones
+
+El rendimiento de los dos cultivos aumentó en Bolivia durante el periodo 2000–2024, aunque su crecimiento fue inferior al de la mayoría de los países de comparación. La TCAC alcanzó `r fmt(tcm[["Bolivia"]])` % año⁻¹ en maíz y `r fmt(tcp[["Bolivia"]])` % año⁻¹ en papa. En maíz, solo Chile y Argentina registraron tasas inferiores, pese a presentar los mayores niveles absolutos de rendimiento; Ecuador, Colombia y Paraguay crecieron entre tres y siete veces más rápido. En papa, Paraguay fue el único país con una tasa menor, pero su resultado estuvo condicionado por una volatilidad extrema. En conjunto, los datos son compatibles con la persistencia de una brecha de rendimiento de Bolivia frente a buena parte de los países analizados.
+
+La principal implicación es que las tasas de crecimiento deben interpretarse junto con la calidad y la volatilidad de las series utilizadas. El aumento positivo del rendimiento boliviano descarta una lectura de colapso productivo, pero su menor ritmo relativo es compatible con una brecha persistente frente a varios países de referencia. El caso de Paraguay demuestra que los valores extremos pueden modificar sustancialmente una TCAC y alterar el ordenamiento entre países. Por ello, las comparaciones futuras deberían combinar el suavizado con análisis de sensibilidad, desagregación por zonas agroecológicas e información sobre variedades y uso de insumos. También será necesario contrastar estadísticamente las diferencias de tendencia para determinar si los patrones descriptivos se mantienen.
+
+## Disponibilidad de datos y código {.unnumbered}
+
+La disponibilidad pública de los datos y del código permite reproducir el análisis y actualizar sus resultados. Los registros utilizados provienen de FAOSTAT (<https://www.fao.org/faostat/>), cuya base se publica bajo licencia CC BY-NC-SA 3.0 IGO. La descarga de datos se realizó el `r format(fecha_descarga, "%d/%m/%Y")`.
+
+## Agradecimientos {.unnumbered}
+
+El desarrollo de este análisis fue posible gracias a la disponibilidad de las estadísticas públicas de FAOSTAT. Se agradece a la FAO por mantener y difundir esta base de datos, así como al equipo del curso *Análisis de Datos y Deep Learning con Datos Agrícolas* de *K-Lab* por la estructura metodológica que orientó el trabajo.
+
+
+## Referencias {.unnumbered}
+
+Colque, G. (2020). *Estructura agraria y tenencia de la tierra en Bolivia*. TIERRA.
+
+Devaux, A., Kromann, P., & Ortiz, O. (2014). Potatoes for sustainable global food security. *Potato Research, 57*, 185–199.
+
+FAO. (2024). *FAOSTAT: Crops and livestock products*. https://www.fao.org/faostat/
+
+Fry, W. E., Birch, P. R. J., Judelson, H. S., et al. (2015). Five reasons to consider *Phytophthora infestans* a reemerging pathogen. *Phytopathology, 105*, 966–981.
+
+Fuglie, K., Gautam, M., Goyal, A., & Maloney, W. F. (2021). *Harvesting prosperity: Technology and productivity growth in agriculture*. World Bank. https://doi.org/10.1596/978-1-4648-1537-0
+
+Grassini, P., Eskridge, K. M., & Cassman, K. G. (2013). Distinguishing between yield advances and yield plateaus in historical crop production trends. *Nature Communications, 4*, 2918.
+
+Lobell, D. B., Cassman, K. G., & Field, C. B. (2009). Crop yield gaps: Their importance, magnitudes, and causes. *Annual Review of Environment and Resources, 34*, 179–204.
+
+R Core Team. (2024). *R: A language and environment for statistical computing*. https://www.R-project.org/
+
+Ray, D. K., Mueller, N. D., West, P. C., & Foley, J. A. (2013). Yield trends are insufficient to double global crop production by 2050. *PLoS ONE, 8*(6), e66428.
+
+Tukey, J. W. (1977). *Exploratory data analysis*. Addison-Wesley.
+
+van Ittersum, M. K., Cassman, K. G., Grassini, P., et al. (2013). Yield gap analysis with local to global relevance—A review. *Field Crops Research, 143*, 4–17.
+
+Wickham, H., Averick, M., Bryan, J., et al. (2019). Welcome to the tidyverse. *Journal of Open Source Software, 4*(43), 1686. https://doi.org/10.21105/joss.01686
+
+Zeileis, A., & Grothendieck, G. (2005). zoo: S3 infrastructure for regular and irregular time series. *Journal of Statistical Software, 14*(6), 1–27. https://doi.org/10.18637/jss.v014.i06
+
+## Información de sesión {.unnumbered}
+
+```{r}
+#| label: sessioninfo
+#| code-fold: true
+sessionInfo()
+```
+
+---
+
+**Cómo citar**: Santos, F. (2026). *Evolución de la productividad y variabilidad del rendimiento de maíz y papa en Bolivia y países vecinos, 1961–2024*. DOI:10.5281/zenodo.24753807
